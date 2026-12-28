@@ -1,28 +1,36 @@
 # Name That Canadian 🍁
 
-A live-hosted trivia game show. Identify famous Canadians (and Canadian icons) through four progressive hints before time runs out.
+Guess famous Canadians (and Canadian icons) from four progressive hints. Play today's puzzle, play a pack on your own, or host a game night on a big screen.
 
-## Quick Start
+Live at <https://name-that-canadian.vercel.app>.
 
-**For players / audience** — share the main link:
-- `https://name-that-canadian.vercel.app/` (or `index.html`)
+## Ways to play
 
-Open it on a TV, projector, or cast to a screen. This page shows only the game — hints, timer, reveals, and scoreboard.
+| Page | What it is |
+|------|------------|
+| `solo.html?daily` | **Today's Canadian.** One puzzle a day, the same for everyone, with a streak and a shareable result |
+| `solo.html` | **Solo packs.** Type your guess; a wrong guess opens the next hint. 10, 7, 4 or 2 points by hint, double on the final |
+| `host.html` | **Host controls** for a live game with teams (`admin.html` redirects here) |
+| `index.html` | Start page, which becomes the **audience display** when host controls are open |
 
-**For hosts** — use the host link on your phone or laptop:
-- `https://name-that-canadian.vercel.app/host.html`
-- Legacy alias: `admin.html` redirects here
+### Hosting a game
 
-Run rounds from the host page. Changes sync live to the audience display (same browser origin, two tabs or two devices on the same Wi‑Fi).
+1. Open `host.html` on a laptop connected to a TV or projector.
+2. Press **Open display window** and drag that window to the big screen.
+3. Add teams, press **Start Question**, and award points after each reveal.
 
-### Local development
+The two windows talk through the browser's `BroadcastChannel`, so they must be in the **same browser on the same computer**. A phone cannot control a display on another device.
+
+## Development
 
 ```bash
-npx serve .
-# or: python -m http.server 8080
+npm install
+npm start          # http://localhost:3000
+npm test           # game rules and question data
+npm run test:e2e   # browser tests; set CHROME_PATH to use an installed Chrome
 ```
 
-Then visit `http://localhost:3000` for the show and `http://localhost:3000/host.html` for controls.
+There is no build step. `js/game-logic.js` holds the rules (scoring, guess matching, daily pick, pack checks) and is shared by the pages and the tests.
 
 ## Game Structure
 
@@ -58,12 +66,13 @@ Questions live in [`data/categories.json`](data/categories.json) — edit that f
 
 - Separate show and host URLs
 - Live sync between host controls and audience display
+- Solo packs and a daily puzzle with typed guesses
 - Configurable timer (30 / 40 / 60 s)
 - Team scoreboard with quick award buttons
 - Round transition screens + final podium
 - Shuffle question order per round
 - Three visual themes + large text mode
-- PWA / offline shell (installable on show page)
+- Installable, and works offline after the first visit (portraits need a connection)
 - Web Audio soundboard (plays on the display)
 
 ## Deploy to Vercel
@@ -86,8 +95,11 @@ Edit `data/categories.json`. Each question:
   "qNum": 1,
   "canadian": "Terry Fox",
   "facts": ["Fact 1…", "Fact 2…", "Fact 3…", "Fact 4…"],
-  "notes": "Host talking points…"
+  "notes": "Host talking points…",
+  "accept": ["Fox"]
 }
 ```
+
+`accept` lists other answers solo play should take, such as a surname. Small typos and missing accents are already forgiven. `npm test` checks that packs are complete, that nobody appears twice and that no hint contains its own answer.
 
 Optional `imageUrl` overrides Wikipedia lookup for the reveal screen.

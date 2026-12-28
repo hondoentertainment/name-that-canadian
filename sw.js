@@ -1,16 +1,23 @@
-const CACHE_NAME = 'name-that-canadian-v4';
+const CACHE_NAME = 'name-that-canadian-v5';
 const ASSETS = [
   '/',
   '/index.html',
   '/host.html',
+  '/solo.html',
   '/admin.html',
   '/style.css',
   '/app.js',
   '/js/config.js',
+  '/js/game-logic.js',
+  '/js/solo.js',
   '/audio.js',
   '/sync.js',
   '/data/categories.json',
-  '/manifest.json'
+  '/manifest.json',
+  '/icons/icon.svg',
+  '/icons/icon-180.png',
+  '/icons/icon-192.png',
+  '/icons/icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -27,18 +34,19 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// Network first, so a new release never mixes with old files. The cache is the offline copy.
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+  const { request } = event;
+  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
   event.respondWith(
-    caches.match(event.request).then(cached => {
-      const fetched = fetch(event.request).then(response => {
-        if (response.ok) {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
-        }
-        return response;
-      }).catch(() => cached);
-      return cached || fetched;
-    })
+    fetch(request).then(response => {
+      if (response.ok) {
+        const copy = response.clone();
+        event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.put(request, copy)));
+      }
+      return response;
+    }).catch(async () =>
+      (await caches.match(request, { ignoreSearch: true })) || Response.error()
+    )
   );
 });

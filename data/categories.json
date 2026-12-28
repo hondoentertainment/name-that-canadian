@@ -19,7 +19,10 @@
         "Owned a substantial stake in Mint Mobile, which sold to T-Mobile in a multi-billion dollar deal.",
         "He portrays the quick-witted, fourth-wall-breaking Marvel superhero Deadpool."
       ],
-      "notes": "Ryan Reynolds is a major Hollywood star and creative marketer, managing his production company Maximum Effort alongside various business ventures."
+      "notes": "Ryan Reynolds is a major Hollywood star and creative marketer, managing his production company Maximum Effort alongside various business ventures.",
+      "accept": [
+        "Reynolds"
+      ]
     },
     {
       "id": 2,
@@ -33,7 +36,10 @@
         "Received an Academy Award nomination for playing a neon-clad, horse-loving doll sidekick in a 2023 blockbuster.",
         "He performed the Oscar-nominated hit song 'I'm Just Ken' live at the Academy Awards."
       ],
-      "notes": "Ryan Gosling is a critically acclaimed Canadian actor and musician known for his versatility, charm, and iconic film roles."
+      "notes": "Ryan Gosling is a critically acclaimed Canadian actor and musician known for his versatility, charm, and iconic film roles.",
+      "accept": [
+        "Gosling"
+      ]
     },
     {
       "id": 3,
@@ -47,7 +53,11 @@
         "She recorded the award-winning theme song for Disney's 1991 animated film 'Beauty and the Beast'.",
         "Her Las Vegas show 'A New Day...' is the highest-grossing concert residency of all time."
       ],
-      "notes": "With over 200 million records sold worldwide, Céline is one of the most successful pop vocalists in history. She sings fluently in both French and English."
+      "notes": "With over 200 million records sold worldwide, Céline is one of the most successful pop vocalists in history. She sings fluently in both French and English.",
+      "accept": [
+        "Celine",
+        "Dion"
+      ]
     },
     {
       "id": 4,
@@ -61,7 +71,11 @@
         "He is celebrated for his extreme generosity, often donating millions to crew members and cancer charities.",
         "He played the iconic characters 'Neo' in a sci-fi trilogy and a legendary dog-loving assassin."
       ],
-      "notes": "Keanu Reeves was nicknamed 'The Wall' in hockey. He has starred in massive franchises like The Matrix, John Wick, Bill & Ted, and Speed."
+      "notes": "Keanu Reeves was nicknamed 'The Wall' in hockey. He has starred in massive franchises like The Matrix, John Wick, Bill & Ted, and Speed.",
+      "accept": [
+        "Keanu",
+        "Reeves"
+      ]
     },
     {
       "id": 5,
@@ -75,7 +89,10 @@
         "Known for his iconic soft-spoken, awkward screen persona, and played a fictionalized version of himself in 'This Is the End'.",
         "Played the unique doll named Allan in Greta Gerwig's 'Barbie' (2023) movie."
       ],
-      "notes": "Michael Cera is a beloved Canadian actor and musician who became a defining face of 2000s and 2010s indie comedy cinema."
+      "notes": "Michael Cera is a beloved Canadian actor and musician who became a defining face of 2000s and 2010s indie comedy cinema.",
+      "accept": [
+        "Cera"
+      ]
     },
     {
       "id": 6,
@@ -89,7 +106,11 @@
         "Her debut album 'Let Go' featured massive global hit singles like 'Complicated' and 'Sk8er Boi'.",
         "Her 2007 hit single 'Girlfriend' was her first song to reach number one on the US Billboard Hot 100."
       ],
-      "notes": "Avril Lavigne is a hugely influential singer-songwriter who defined the 2000s pop-punk aesthetic and sold over 40 million albums."
+      "notes": "Avril Lavigne is a hugely influential singer-songwriter who defined the 2000s pop-punk aesthetic and sold over 40 million albums.",
+      "accept": [
+        "Avril",
+        "Lavigne"
+      ]
     },
     {
       "id": 7,
@@ -98,12 +119,16 @@
       "qNum": 2,
       "canadian": "Wayne Gretzky",
       "facts": [
-        "Nicknamed 'The Great One', he played 20 seasons in the National Hockey League.",
-        "He holds the NHL record for most career goals, most assists, and most total points.",
+        "Grew up in Brantford, Ontario, practising on a backyard rink his father built.",
+        "He holds the NHL records for most career assists and most total points, with more assists than any other player has points.",
         "Upon his retirement in 1999, his jersey number 99 was retired league-wide.",
         "He is the only player to score over 200 points in a single season, doing so four times."
       ],
-      "notes": "Gretzky won four Stanley Cups with the Edmonton Oilers. When he retired, he held 61 NHL records, many of which are considered unbreakable."
+      "notes": "Gretzky won four Stanley Cups with the Edmonton Oilers and held 61 NHL records when he retired. Alex Ovechkin passed his career goals record of 894 in April 2025.",
+      "accept": [
+        "Gretzky",
+        "The Great One"
+      ]
     },
     {
       "id": 8,
@@ -112,12 +137,15 @@
       "qNum": 3,
       "canadian": "Justin Bieber",
       "facts": [
-        "Discovered in 2007 on YouTube by a talent manager after posting videos of himself singing covers.",
+        "Discovered on YouTube by a talent manager after posting videos of himself singing covers.",
         "His 2010 hit song 'Baby' became one of the most-viewed and most-disliked YouTube videos of its time.",
         "He was the first artist to have seven songs from a debut record chart on the Billboard Hot 100.",
         "Known for major pop hits like 'Sorry', 'Love Yourself', and 'Peaches', and his dedicated fanbase called 'Beliebers'."
       ],
-      "notes": "Justin Bieber is a global pop superstar who rose to fame as a teen idol, becoming one of the best-selling music artists of all time."
+      "notes": "Justin Bieber is a global pop superstar who rose to fame as a teen idol, becoming one of the best-selling music artists of all time.",
+      "accept": [
+        "Bieber"
+      ]
     },
     {
       "id": 9,
@@ -127,11 +155,16 @@
       "canadian": "The Weeknd",
       "facts": [
         "Began anonymously uploading music to YouTube under his stage name in 2010 before releasing the mixtape 'House of Balloons'.",
-        "His 2019 song 'Blinding Lights' became the longest-charting song in Billboard Hot 100 history and the most-streamed song on Spotify.",
+        "Billboard ranks his 2019 song 'Blinding Lights' number one on its Greatest Songs of All Time Hot 100 chart.",
         "Performed the Super Bowl LV halftime show in 2021, spending $7 million of his own money to produce it.",
         "Known for his signature cinematic synth-pop and R&B style, and starred in and co-created the HBO series 'The Idol'."
       ],
-      "notes": "Abel Tesfaye, known as The Weeknd, is one of the most successful and decorated contemporary musicians, winning multiple Grammys."
+      "notes": "Abel Tesfaye, known as The Weeknd, is one of the most successful and decorated contemporary musicians, winning multiple Grammys.",
+      "accept": [
+        "Weeknd",
+        "The Weekend",
+        "Abel Tesfaye"
+      ]
     },
     {
       "id": 10,
@@ -145,7 +178,10 @@
         "The first actor to star in three $100M+ blockbusters in a single calendar year (1994).",
         "Famous for rubber-faced physical comedy in 'Ace Ventura', 'The Mask', and 'Dumb and Dumber'."
       ],
-      "notes": "Jim Carrey went on to display impressive dramatic range in films like 'The Truman Show' and 'Eternal Sunshine of the Spotless Mind'."
+      "notes": "Jim Carrey went on to display impressive dramatic range in films like 'The Truman Show' and 'Eternal Sunshine of the Spotless Mind'.",
+      "accept": [
+        "Carrey"
+      ]
     },
     {
       "id": 11,
@@ -159,7 +195,10 @@
         "She was the first person of Asian descent to host the Golden Globe Awards.",
         "She voiced the mother, Ming Lee, in the Toronto-set Pixar animated movie 'Turning Red'."
       ],
-      "notes": "Sandra Oh received critical acclaim for Grey's Anatomy and Killing Eve. She is one of the most prominent Canadian dramatic actresses of her generation."
+      "notes": "Sandra Oh received critical acclaim for Grey's Anatomy and Killing Eve. She is one of the most prominent Canadian dramatic actresses of her generation.",
+      "accept": [
+        "Oh"
+      ]
     }
   ],
   "historical_legends": [
@@ -175,7 +214,10 @@
         "Ran close to a marathon a day (approx. 42 km) for 143 days, totaling 5,373 kilometres.",
         "He remains the youngest person ever named a Companion of the Order of Canada."
       ],
-      "notes": "Terry Fox ran starting in St. John's, NL, and had to stop in Thunder Bay, ON, when the cancer spread to his lungs. The annual Terry Fox Run is now the world's largest one-day fundraiser for cancer research."
+      "notes": "Terry Fox ran starting in St. John's, NL, and had to stop in Thunder Bay, ON, when the cancer spread to his lungs. The annual Terry Fox Run is now the world's largest one-day fundraiser for cancer research.",
+      "accept": [
+        "Fox"
+      ]
     },
     {
       "id": 2,
@@ -189,7 +231,11 @@
         "In 1876, he secured the first United States patent for the telephone.",
         "He co-founded the National Geographic Society and pioneered early hydrofoils and aviation."
       ],
-      "notes": "Bell did much of his core work at his family home in Brantford, ON (the Homestead) and later in Baddeck, NS, where he built the Silver Dart airplane and the HD-4 hydrofoil boat."
+      "notes": "Bell did much of his core work at his family home in Brantford, ON (the Homestead) and later in Baddeck, NS, where his team flew the Silver Dart in 1909 and built the HD-4 hydrofoil boat.",
+      "accept": [
+        "Graham Bell",
+        "Bell"
+      ]
     },
     {
       "id": 3,
@@ -203,7 +249,10 @@
         "She invented the 'LongPen', a robotic device allowing authors to sign books from anywhere.",
         "She wrote the famous 1985 dystopian novel set in the oppressive Republic of Gilead."
       ],
-      "notes": "Atwood is a prolific poet, novelist, and environmental activist. Her work 'The Handmaid's Tale' has been adapted into an award-winning television series."
+      "notes": "Atwood is a prolific poet, novelist, and environmental activist. Her work 'The Handmaid's Tale' has been adapted into an award-winning television series.",
+      "accept": [
+        "Atwood"
+      ]
     },
     {
       "id": 4,
@@ -214,10 +263,14 @@
       "facts": [
         "He was a WWI military doctor awarded the Military Cross for treating wounded under fire.",
         "At age 32, he became the youngest person to receive the Nobel Prize in Medicine.",
-        "He sold the patent rights for his life-saving discovery to the University of Toronto for $1.",
+        "He declined to put his name on the patent for his life-saving discovery; his colleagues sold it to the University of Toronto for $1 each.",
         "Co-discovered the pancreatic hormone secretion used to treat diabetes: insulin."
       ],
-      "notes": "Banting discovered insulin alongside Charles Best in 1921. He shared his Nobel Prize money with Best, protesting that Best was not officially named in the award."
+      "notes": "Banting discovered insulin alongside Charles Best in 1921. He shared his Nobel Prize money with Best, protesting that Best was not officially named in the award.",
+      "accept": [
+        "Banting",
+        "Sir Frederick Banting"
+      ]
     },
     {
       "id": 5,
@@ -227,11 +280,16 @@
       "canadian": "Lucy Maud Montgomery",
       "facts": [
         "Raised by her grandparents in Cavendish, Prince Edward Island, which inspired her writing.",
-        "Her debut novel was rejected by all publishers, so she stored it in a hatbox for years.",
+        "Her debut novel was rejected by several publishers, so she put it away in a hatbox before trying again.",
         "She wrote 20 novels, 530 short stories, and over 500 poems in her lifetime.",
         "Best known as the creator of the spirited, red-haired orphan Anne Shirley."
       ],
-      "notes": "L.M. Montgomery published 'Anne of Green Gables' in 1908. It became an instant bestseller, making PEI a major tourist destination to this day."
+      "notes": "L.M. Montgomery published 'Anne of Green Gables' in 1908. It became an instant bestseller, making PEI a major tourist destination to this day.",
+      "accept": [
+        "L.M. Montgomery",
+        "Maud Montgomery",
+        "Montgomery"
+      ]
     },
     {
       "id": 6,
@@ -240,12 +298,15 @@
       "qNum": 1,
       "canadian": "Tommy Douglas",
       "facts": [
-        "He was an accomplished amateur boxer, winning the Lightweight Championship of Saskatchewan.",
+        "He was an accomplished amateur boxer, winning the Lightweight Championship of Manitoba.",
         "Led the first democratic socialist government in North America as Premier of Saskatchewan.",
         "Voted 'The Greatest Canadian' in a nationwide CBC television poll in 2004.",
         "Known as the father of Canada's universal, single-payer health care system (Medicare)."
       ],
-      "notes": "Douglas was premier from 1944 to 1961. He is also the grandfather of actor Kiefer Sutherland."
+      "notes": "Douglas was premier from 1944 to 1961. He is also the grandfather of actor Kiefer Sutherland.",
+      "accept": [
+        "Douglas"
+      ]
     },
     {
       "id": 7,
@@ -255,11 +316,14 @@
       "canadian": "Chris Hadfield",
       "facts": [
         "He was the first Canadian astronaut to perform a spacewalk (extravehicular activity).",
-        "In 2013, he served as the Commander of the International Space Station.",
+        "In 2013, he became the first Canadian to command the International Space Station.",
         "Gained viral fame by recording a cover of David Bowie's 'Space Oddity' while in orbit.",
         "He was a fighter pilot in the Royal Canadian Air Force, intercepting Soviet bombers."
       ],
-      "notes": "Hadfield spent 166 days in space. His rendition of 'Space Oddity' has over 50 million views on YouTube and was praised by David Bowie himself."
+      "notes": "Hadfield spent 166 days in space. His rendition of 'Space Oddity' has over 50 million views on YouTube and was praised by David Bowie himself.",
+      "accept": [
+        "Hadfield"
+      ]
     },
     {
       "id": 8,
@@ -273,7 +337,10 @@
         "She was arrested, convicted, and fined under the pretext of tax evasion on a one-cent ticket difference.",
         "She is the first Canadian woman to be featured on a regularly circulating Canadian banknote (the vertical $10 bill)."
       ],
-      "notes": "Viola Desmond's courageous stand against segregation helped catalyze the civil rights movement in Canada. In 2010, Nova Scotia granted her a posthumous free pardon."
+      "notes": "Viola Desmond's courageous stand against segregation helped catalyze the civil rights movement in Canada. In 2010, Nova Scotia granted her a posthumous free pardon.",
+      "accept": [
+        "Desmond"
+      ]
     },
     {
       "id": 9,
@@ -283,11 +350,14 @@
       "canadian": "David Suzuki",
       "facts": [
         "A geneticist by training, he earned a PhD from the University of Chicago and taught at UBC.",
-        "Co-founded the David Suzuki Foundation in 1990 to work on environmental conservation.",
+        "Co-founded an environmental foundation in Vancouver in 1990 that carries his name.",
         "He is globally known as the host of the long-running science and nature television series 'The Nature of Things'.",
         "He is a prominent climate activist, author, and recipient of the Order of Canada."
       ],
-      "notes": "David Suzuki is a science broadcaster and environmental activist who has spent decades educating the public about ecology and sustainability."
+      "notes": "David Suzuki is a science broadcaster and environmental activist who has spent decades educating the public about ecology and sustainability.",
+      "accept": [
+        "Suzuki"
+      ]
     },
     {
       "id": 10,
@@ -301,7 +371,10 @@
         "She was closely associated with the 'Group of Seven' painters, who hailed her as a pioneer.",
         "She is famous for her paintings of towering rainforests, totem poles, and coastal villages."
       ],
-      "notes": "Emily Carr did not receive widespread acclaim until late in life. She is now recognized as a national art icon, and her former home in Victoria is a National Historic Site."
+      "notes": "Emily Carr did not receive widespread acclaim until late in life. She is now recognized as a national art icon, and her former home in Victoria is a National Historic Site.",
+      "accept": [
+        "Carr"
+      ]
     },
     {
       "id": 11,
@@ -315,7 +388,11 @@
         "Embarked on a historic, highly emotional final national tour in 2016 after diagnosing terminal brain cancer.",
         "Dedicated his final months to raising awareness and funding for indigenous reconciliation."
       ],
-      "notes": "Gord Downie's final concert in Kingston, Ontario, was broadcast live nationally to over 11 million viewers, serving as a historic cultural moment."
+      "notes": "Gord Downie's final concert in Kingston, Ontario, was broadcast live nationally to over 11 million viewers, serving as a historic cultural moment.",
+      "accept": [
+        "Downie",
+        "Gordon Downie"
+      ]
     }
   ],
   "culture_geography": [
@@ -345,7 +422,12 @@
         "Hosts a highly popular annual spring promotional campaign called 'Roll Up the Rim to Win'.",
         "Known for the iconic Canadian coffee order: a 'Double-Double' (two creams, two sugars)."
       ],
-      "notes": "Tim Hortons is Canada's largest quick-service restaurant chain, serving as a cultural touchstone of everyday Canadian life."
+      "notes": "Tim Hortons is Canada's largest quick-service restaurant chain, serving as a cultural touchstone of everyday Canadian life.",
+      "accept": [
+        "Tims",
+        "Timmies",
+        "Tim Horton"
+      ]
     },
     {
       "id": 3,
@@ -359,7 +441,10 @@
         "It has the highest flow rate of any waterfall in North America, with a vertical drop of over 50 metres.",
         "Famous for the historic 'Maid of the Mist' (and 'Hornblower') boat tours that take passengers directly into the spray."
       ],
-      "notes": "Niagara Falls is a major tourist destination and a key source of hydroelectric power in North America."
+      "notes": "Niagara Falls is a major tourist destination and a key source of hydroelectric power in North America.",
+      "accept": [
+        "Niagara"
+      ]
     },
     {
       "id": 4,
@@ -373,7 +458,11 @@
         "The official design on the national flag features a stylized version with exactly 11 points.",
         "It was featured on the Canadian penny from 1937 until the coin was discontinued in 2012."
       ],
-      "notes": "The Maple Leaf represents unity, clean nature, and Canadian identity, recognized globally as the country's national symbol."
+      "notes": "The Maple Leaf represents unity, clean nature, and Canadian identity, recognized globally as the country's national symbol.",
+      "accept": [
+        "Maple Leaf",
+        "Maple"
+      ]
     },
     {
       "id": 5,
@@ -387,7 +476,10 @@
         "Known as a 'nature engineer' due to its ability to build complex dams, lodges, and canals.",
         "It has been depicted on the reverse side of the Canadian five-cent coin (nickel) since 1937."
       ],
-      "notes": "The Beaver is a symbol of industriousness and conservation. Beaver dams provide crucial habitats for fish, birds, and other wildlife."
+      "notes": "The Beaver is a symbol of industriousness and conservation. Beaver dams provide crucial habitats for fish, birds, and other wildlife.",
+      "accept": [
+        "Beaver"
+      ]
     },
     {
       "id": 6,
@@ -397,11 +489,14 @@
       "canadian": "CN Tower",
       "facts": [
         "A concrete communications and observation tower located in downtown Toronto.",
-        "Completed in 1976, it held the record for the world's tallest free-standing structure for 34 years.",
+        "Completed in 1976, it held the record for the world's tallest free-standing structure for more than three decades.",
         "Features a glass-bottomed floor observation deck and a revolving '360 Restaurant'.",
         "Offers the 'EdgeWalk', a hands-free walk along the top of the tower's main pod, 356 metres up."
       ],
-      "notes": "The CN Tower stands at 553.3 metres tall. It is one of the Seven Wonders of the Modern World according to the American Society of Civil Engineers."
+      "notes": "The CN Tower stands at 553.3 metres tall. It is one of the Seven Wonders of the Modern World according to the American Society of Civil Engineers.",
+      "accept": [
+        "Canadian National Tower"
+      ]
     },
     {
       "id": 7,
@@ -413,9 +508,12 @@
         "Established in 1885 in the Rocky Mountains of Alberta, it is Canada's oldest national park.",
         "Famous for its scenic, turquoise-colored glacial lakes, including Lake Louise and Moraine Lake.",
         "Began as a 26-square-kilometre hot springs reserve around the Cave and Basin site.",
-        "Contains the historic Banff Springs Hotel and is home to abundant wildlife like grizzly bears, elk, and wolves."
+        "Contains a castle-like historic railway hotel and is home to abundant wildlife like grizzly bears, elk, and wolves."
       ],
-      "notes": "Banff National Park is a UNESCO World Heritage Site, welcoming millions of visitors annually for skiing, hiking, and sightseeing."
+      "notes": "Banff National Park is a UNESCO World Heritage Site, welcoming millions of visitors annually for skiing, hiking, and sightseeing.",
+      "accept": [
+        "Banff"
+      ]
     },
     {
       "id": 8,
@@ -429,7 +527,10 @@
         "The first known recipe was published in a local cookbook in 1952, labeled as 'chocolate square'.",
         "Voted 'Canada's favorite confection' in a national newspaper poll."
       ],
-      "notes": "The Nanaimo Bar is a classic Canadian treat, often served at coffee shops, bakeries, and family gatherings across the nation."
+      "notes": "The Nanaimo Bar is a classic Canadian treat, often served at coffee shops, bakeries, and family gatherings across the nation.",
+      "accept": [
+        "Nanaimo Bars"
+      ]
     },
     {
       "id": 9,
@@ -443,7 +544,11 @@
         "Replaced the paper one-dollar bill, saving the government tens of millions in printing costs.",
         "Became legendary in sports lore when a 'lucky' one was buried under center ice at the 2002 Winter Olympics."
       ],
-      "notes": "The Loonie is the slang and official term for the Canadian one-dollar coin. Its introduction paved the way for the two-dollar coin, the 'Toonie', in 1996."
+      "notes": "Loonie is the popular name for the Canadian one-dollar coin. Its introduction paved the way for the two-dollar coin, the 'Toonie', in 1996.",
+      "accept": [
+        "One dollar coin",
+        "Dollar coin"
+      ]
     },
     {
       "id": 10,
@@ -455,9 +560,12 @@
         "A sweet condiment made from the concentrated sap of red, black, or sugar maple trees.",
         "Canada is the world's leading producer, responsible for approximately 70% of the global supply.",
         "The process of harvesting sap is known as 'tapping' the trees during late winter and early spring.",
-        "The sap is boiled down in 'sugar shacks' (cabanes à sucre) to create the rich, golden syrup."
+        "The sap is boiled down in 'sugar shacks' (cabanes à sucre) until it turns thick and golden."
       ],
-      "notes": "Maple syrup is a staple of Canadian breakfasts, poured over pancakes, waffles, and French toast. It takes about 40 litres of sap to make just 1 litre of syrup."
+      "notes": "Maple syrup is a staple of Canadian breakfasts, poured over pancakes, waffles, and French toast. It takes about 40 litres of sap to make just 1 litre of syrup.",
+      "accept": [
+        "Syrup"
+      ]
     },
     {
       "id": 11,
@@ -471,7 +579,13 @@
         "Marked with short black lines woven into the edge, indicating its size and weight in 'points'.",
         "One of the most enduring symbols of Canada's colonial era and the fur trade history."
       ],
-      "notes": "The Hudson's Bay Point Blanket is a highly collectible item today. Its iconic multi-stripe pattern is licensed on various apparel and home goods."
+      "notes": "The multi-stripe pattern became one of the best-known designs in Canada. After Hudson's Bay closed its stores in 2025, Canadian Tire bought the rights to the stripes.",
+      "accept": [
+        "Hudson Bay Blanket",
+        "Hudson's Bay Blanket",
+        "HBC Blanket",
+        "Point Blanket"
+      ]
     }
   ],
   "sports_heroes": [
@@ -482,12 +596,15 @@
       "qNum": 1,
       "canadian": "Carey Price",
       "facts": [
-        "Born in Anahim Lake, BC, he grew up playing hockey on a backyard rink his father built.",
-        "He backstopped the Montreal Canadiens to a Stanley Cup championship in 2021.",
+        "Raised in Anahim Lake, BC, he learned to skate on a creek and was flown to distant practices in his father's small plane.",
+        "He backstopped the Montreal Canadiens to the 2021 Stanley Cup Final, where they lost to Tampa Bay.",
         "Won Olympic gold with Team Canada at the 2014 Sochi Winter Games.",
-        "Known for his calm, composed style in net and five Vezina Trophy nominations as the NHL's best goalie."
+        "In 2015, he won both the Hart Trophy as NHL MVP and the Vezina Trophy as best goaltender."
       ],
-      "notes": "Carey Price is widely regarded as one of the greatest goaltenders in NHL history and a role model for Indigenous youth in Canada."
+      "notes": "Carey Price is widely regarded as one of the greatest goaltenders in NHL history and a role model for Indigenous youth in Canada.",
+      "accept": [
+        "Price"
+      ]
     },
     {
       "id": 2,
@@ -496,12 +613,15 @@
       "qNum": 2,
       "canadian": "Christine Sinclair",
       "facts": [
-        "Born in Burnaby, BC, she has captained Canada's national women's soccer team for over two decades.",
-        "She holds the all-time international goal-scoring record for men and women, surpassing 190 career goals.",
-        "Led Canada to Olympic gold at Tokyo 2020, scoring the winning penalty in the final shootout.",
-        "Has competed in six FIFA Women's World Cups and five Olympic Games for Canada."
+        "Born in Burnaby, BC, she captained Canada's national women's soccer team for well over a decade.",
+        "She retired from international soccer in 2023 with 190 goals, the most by any man or woman.",
+        "Captained Canada to Olympic gold at Tokyo 2020, drawing the penalty that tied the final.",
+        "Scored at five different FIFA Women's World Cups and played for the Portland Thorns."
       ],
-      "notes": "Christine Sinclair is considered the greatest Canadian soccer player ever and one of the most decorated athletes in the sport's history."
+      "notes": "Christine Sinclair is considered the greatest Canadian soccer player ever and one of the most decorated athletes in the sport's history.",
+      "accept": [
+        "Sinclair"
+      ]
     },
     {
       "id": 3,
@@ -513,9 +633,13 @@
         "Raised in Cole Harbour, Nova Scotia, he was drafted first overall by the Pittsburgh Penguins in 2005.",
         "Scored the overtime 'Golden Goal' to win Olympic gold for Canada at the 2010 Vancouver Winter Games.",
         "Has won three Stanley Cups and two Olympic gold medals with Team Canada.",
-        "Known as 'Sid the Kid', he has captained the Penguins since age 19 and won two Hart Trophies as NHL MVP."
+        "He has captained the Penguins since age 19 and won two Hart Trophies as NHL MVP."
       ],
-      "notes": "Sidney Crosby is one of hockey's most complete players, celebrated for his leadership, clutch performances, and community work in Nova Scotia."
+      "notes": "Sidney Crosby is one of hockey's most complete players, celebrated for his leadership, clutch performances, and community work in Nova Scotia.",
+      "accept": [
+        "Crosby",
+        "Sid the Kid"
+      ]
     },
     {
       "id": 4,
@@ -525,11 +649,14 @@
       "canadian": "Bianca Andreescu",
       "facts": [
         "Born in Mississauga, Ontario, to Romanian parents, she began playing tennis at age seven.",
-        "At age 19, she defeated Serena Williams to win the 2019 US Open, becoming the first Canadian to win a Grand Slam singles title.",
-        "She did not drop a set in her run to the US Open title, including a straight-sets victory in the final.",
+        "At age 19, she defeated Serena Williams in New York to become the first Canadian to win a Grand Slam singles title.",
+        "On her way to that 2019 US Open title, she came through three-set matches against Taylor Townsend and Elise Mertens.",
         "Known for her powerful groundstrokes, creative shot-making, and meditation practice on court."
       ],
-      "notes": "Bianca Andreescu's US Open triumph made her a national sensation and proved Canada could produce Grand Slam champions in tennis."
+      "notes": "Bianca Andreescu's US Open triumph made her a national sensation and proved Canada could produce Grand Slam champions in tennis.",
+      "accept": [
+        "Andreescu"
+      ]
     },
     {
       "id": 5,
@@ -543,7 +670,10 @@
         "Has won multiple Art Ross Trophies as the NHL's leading scorer and Hart Trophies as league MVP.",
         "Known for his explosive speed, often compared to the fastest skaters in hockey history."
       ],
-      "notes": "Connor McDavid is widely considered the best player of his generation and the face of the Edmonton Oilers franchise."
+      "notes": "Connor McDavid is widely considered the best player of his generation and the face of the Edmonton Oilers franchise.",
+      "accept": [
+        "McDavid"
+      ]
     },
     {
       "id": 6,
@@ -557,7 +687,10 @@
         "Later earned a medical degree and served as assistant general manager for the Toronto Maple Leafs.",
         "Also competed professionally in men's minor-league hockey, a rare crossover achievement."
       ],
-      "notes": "Hayley Wickenheiser broke barriers in hockey on and off the ice, inspiring generations of female athletes and later working in NHL front offices."
+      "notes": "Hayley Wickenheiser broke barriers in hockey on and off the ice, inspiring generations of female athletes and later working in NHL front offices.",
+      "accept": [
+        "Wickenheiser"
+      ]
     },
     {
       "id": 7,
@@ -569,9 +702,12 @@
         "Born in Manchester, Jamaica, he moved to Oakville, Ontario, as a teenager.",
         "Won Olympic gold in the 100 metres at the 1996 Atlanta Games with a world-record time of 9.84 seconds.",
         "Also anchored Canada's 4x100 relay team to gold at the same Olympics.",
-        "Known for his explosive starts and confident personality, famously declaring himself 'the world's fastest man'."
+        "Known for his blistering top speed; he also beat Michael Johnson in a 150-metre race for the title of 'the world's fastest man'."
       ],
-      "notes": "Donovan Bailey's Atlanta double-gold performance remains one of the greatest moments in Canadian track and field history."
+      "notes": "Donovan Bailey's Atlanta double-gold performance remains one of the greatest moments in Canadian track and field history.",
+      "accept": [
+        "Bailey"
+      ]
     },
     {
       "id": 8,
@@ -581,11 +717,14 @@
       "canadian": "Clara Hughes",
       "facts": [
         "Born in Winnipeg, Manitoba, she is the only athlete in history to win multiple medals at both Summer and Winter Olympics.",
-        "Won two bronze medals in road cycling at Atlanta 1996 and four medals in speed skating at later Winter Games.",
-        "She carried Canada's flag at both the 2007 Pan American Games and the 2010 Vancouver Winter Olympics.",
+        "Won two bronze medals in road cycling at Atlanta 1996 and four medals on ice at later Winter Games.",
+        "Won 5,000-metre speed skating gold at Turin 2006 and carried Canada's flag into the 2010 Vancouver opening ceremony.",
         "Has become a prominent mental-health advocate, sharing her own struggles with depression."
       ],
-      "notes": "Clara Hughes is a unique dual-sport Olympic champion whose advocacy work earned her the Order of Canada."
+      "notes": "Clara Hughes is a unique dual-sport Olympic champion whose advocacy work earned her the Order of Canada.",
+      "accept": [
+        "Hughes"
+      ]
     },
     {
       "id": 9,
@@ -599,7 +738,11 @@
         "Became the first Canadian to reach a Grand Slam singles final and climbed to a career-high world ranking of No. 5.",
         "Known for her aggressive baseline game and massive social media following during her peak years."
       ],
-      "notes": "Eugenie Bouchard's 2014 run captivated Canadian tennis fans and helped grow the sport's popularity nationwide."
+      "notes": "Eugenie Bouchard's 2014 run captivated Canadian tennis fans and helped grow the sport's popularity nationwide.",
+      "accept": [
+        "Bouchard",
+        "Genie Bouchard"
+      ]
     },
     {
       "id": 10,
@@ -610,10 +753,13 @@
       "facts": [
         "Born in Quebec City, he is considered one of the greatest goaltenders in NHL history.",
         "Won four Stanley Cups—two with the Montreal Canadiens and two with the Colorado Avalanche.",
-        "Famous for his intense rivalry with the Detroit Red Wings and his 'Statue of Liberty' glove save.",
-        "Later coached the Avalanche to a Stanley Cup in 2001 and the Quebec Remparts to a Memorial Cup."
+        "Played at the centre of the fierce 1990s rivalry between Colorado and the Detroit Red Wings.",
+        "Later coached the Quebec Remparts to the 2006 Memorial Cup and went on to coach in the NHL."
       ],
-      "notes": "Patrick Roy revolutionized goaltending with his butterfly style and remains a legendary figure in Quebec hockey culture."
+      "notes": "Patrick Roy revolutionized goaltending with his butterfly style and remains a legendary figure in Quebec hockey culture.",
+      "accept": [
+        "Roy"
+      ]
     },
     {
       "id": 11,
@@ -622,13 +768,19 @@
       "qNum": 1,
       "canadian": "2010 Vancouver Olympics",
       "facts": [
-        "Canada hosted its third Olympic Games and first-ever Winter Olympics on home soil in February 2010.",
-        "Team Canada set a record with 14 gold medals, the most ever by a host nation at a Winter Games.",
+        "This event was the third of its kind in Canada, after Montreal in 1976 and Calgary in 1988.",
+        "The host nation won 14 gold medals, at the time the most by any country at a single Winter Games.",
         "Sidney Crosby scored the overtime 'Golden Goal' in the men's hockey final against the United States.",
         "Joannie Rochette won a bronze medal in figure skating days after her mother passed away, moving the nation."
       ],
-      "notes": "The 2010 Vancouver Olympics united Canadians in a month-long celebration of sport, culminating in the iconic hockey gold-medal game at Canada Hockey Place.",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Vancouver_2010_Olympic_Cauldron.jpg/440px-Vancouver_2010_Olympic_Cauldron.jpg"
+      "notes": "The 2010 Vancouver Olympics brought Canadians together for a month of sport, ending with the overtime win in men's hockey at Canada Hockey Place.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Vancouver_2010_Olympic_Cauldron.jpg/440px-Vancouver_2010_Olympic_Cauldron.jpg",
+      "accept": [
+        "Vancouver Olympics",
+        "2010 Olympics",
+        "Vancouver 2010",
+        "2010 Winter Olympics"
+      ]
     }
   ],
   "science_innovation": [
@@ -637,43 +789,54 @@
       "roundName": "Round 1: Breakthroughs & Inventions",
       "roundNum": 1,
       "qNum": 1,
-      "canadian": "Alexander Graham Bell",
+      "canadian": "Sandford Fleming",
       "facts": [
-        "Born in Scotland, he immigrated to Ontario in 1870 and spent decades working in Canada.",
-        "Much of his life was dedicated to inventing communication aids and teaching deaf students.",
-        "In 1876, he secured the first United States patent for the telephone.",
-        "He co-founded the National Geographic Society and pioneered early hydrofoils and aviation."
+        "Born in Scotland, he came to Canada in 1845 and trained as a surveyor and engineer.",
+        "Designed Canada's first postage stamp, the Threepenny Beaver, issued in 1851.",
+        "Led surveys for the Canadian Pacific Railway and stands in the famous 1885 'Last Spike' photograph.",
+        "Championed worldwide standard time, dividing the globe into 24 time zones."
       ],
-      "notes": "Bell did much of his core work at his family home in Brantford, ON (the Homestead) and later in Baddeck, NS, where he built the Silver Dart airplane and the HD-4 hydrofoil boat."
+      "notes": "Sir Sandford Fleming was also a co-founder of the Canadian Institute, now the Royal Canadian Institute for Science, and a long-serving chancellor of Queen's University.",
+      "accept": [
+        "Fleming",
+        "Sir Sandford Fleming"
+      ]
     },
     {
       "id": 2,
       "roundName": "Round 1: Breakthroughs & Inventions",
       "roundNum": 1,
       "qNum": 2,
-      "canadian": "Frederick Banting",
+      "canadian": "Wilder Penfield",
       "facts": [
-        "He was a WWI military doctor awarded the Military Cross for treating wounded under fire.",
-        "At age 32, he became the youngest person to receive the Nobel Prize in Medicine.",
-        "He sold the patent rights for his life-saving discovery to the University of Toronto for $1.",
-        "Co-discovered the pancreatic hormone secretion used to treat diabetes: insulin."
+        "Born in Spokane, Washington, he became a Canadian citizen after moving to Montreal.",
+        "Founded the Montreal Neurological Institute at McGill University in 1934.",
+        "Operated on patients with epilepsy while they were awake, mapping which parts of the brain do what.",
+        "A Heritage Minute made his patient's line 'I can smell burnt toast!' famous."
       ],
-      "notes": "Banting discovered insulin alongside Charles Best in 1921. He shared his Nobel Prize money with Best, protesting that Best was not officially named in the award."
+      "notes": "Penfield's maps of the sensory and motor areas of the brain are still taught today. He was named to the Order of Canada in 1967.",
+      "accept": [
+        "Penfield"
+      ]
     },
     {
       "id": 3,
       "roundName": "Round 1: Breakthroughs & Inventions",
       "roundNum": 1,
       "qNum": 3,
-      "canadian": "CANADARM",
+      "canadian": "Canadarm",
       "facts": [
-        "A robotic manipulator arm developed by the Canadian Space Agency for NASA's Space Shuttle program.",
-        "First flew aboard Space Shuttle Columbia in 1981 and was used on nearly every shuttle mission.",
-        "Could capture, deploy, and repair satellites, earning Canada the nickname 'The Canadarm Country'.",
+        "A robotic manipulator arm developed under the National Research Council of Canada for NASA's Space Shuttle program.",
+        "First flew aboard Space Shuttle Columbia in 1981 and served for 30 years, until the shuttle fleet retired.",
+        "Deployed and captured satellites, and helped astronauts repair the Hubble Space Telescope.",
         "Designed and built primarily by Spar Aerospace in Toronto, with contributions from engineers across Canada."
       ],
       "notes": "The original Canadarm was a Canadian engineering triumph that opened the door to Canada's ongoing leadership in space robotics.",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Canadarm1_in_Payload_Bay.jpg/440px-Canadarm1_in_Payload_Bay.jpg"
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Canadarm1_in_Payload_Bay.jpg/440px-Canadarm1_in_Payload_Bay.jpg",
+      "accept": [
+        "Canada Arm",
+        "Shuttle Remote Manipulator System"
+      ]
     },
     {
       "id": 4,
@@ -682,13 +845,17 @@
       "qNum": 4,
       "canadian": "BlackBerry",
       "facts": [
-        "Originally founded as Research In Motion (RIM) in Waterloo, Ontario, in 1984.",
+        "The company behind it was founded in Waterloo, Ontario, in 1984 by two engineering students.",
         "Its smartphones with physical keyboards and BBM messaging dominated business and government use in the 2000s.",
-        "At its peak, the company held over 40% of the US smartphone market share.",
-        "The name 'BlackBerry' was inspired by the appearance of the device's keyboard keys, resembling blackberry drupelets."
+        "At its peak, it held over 40% of the US smartphone market share.",
+        "The name was inspired by the look of the device's keyboard, whose keys reminded a branding firm of a fruit."
       ],
       "notes": "BlackBerry put Waterloo on the map as a global tech hub and helped launch Canada's reputation as a smartphone innovator.",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/BlackBerry-logo.png/440px-BlackBerry-logo.png"
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/BlackBerry-logo.png/440px-BlackBerry-logo.png",
+      "accept": [
+        "Research In Motion",
+        "RIM"
+      ]
     },
     {
       "id": 5,
@@ -697,12 +864,12 @@
       "qNum": 5,
       "canadian": "Bombardier",
       "facts": [
-        "Founded in Valcourt, Quebec, in 1942 by Joseph-Armand Bombardier, who invented the first snowmobile.",
-        "Grew into a global aerospace and transportation company, building regional jets and business aircraft.",
+        "Founded in Valcourt, Quebec, in 1942 by an inventor whose tracked snow vehicles led to the Ski-Doo.",
+        "Grew into a global transportation company, building regional jets, trains and business aircraft.",
         "Its C Series airliner program was later sold to Airbus and rebranded as the Airbus A220.",
-        "Also manufactures rail vehicles and transit systems used in cities worldwide, including Toronto and Montreal."
+        "Sold its rail business to Alstom in 2021 and now concentrates on business jets such as the Global and Challenger."
       ],
-      "notes": "Bombardier is one of Canada's largest industrial companies, with roots in Quebec snow-country innovation and global reach in aviation and rail.",
+      "notes": "Joseph-Armand Bombardier's company grew from Quebec snow-country innovation to global reach in aviation. Its recreational arm became the separate company BRP.",
       "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Bombardier_logo.svg/440px-Bombardier_logo.svg.png"
     },
     {
@@ -710,28 +877,34 @@
       "roundName": "Round 2: Minds & Missions",
       "roundNum": 2,
       "qNum": 1,
-      "canadian": "David Suzuki",
+      "canadian": "Donna Strickland",
       "facts": [
-        "A geneticist by training, he earned a PhD from the University of Chicago and taught at UBC.",
-        "Co-founded the David Suzuki Foundation in 1990 to work on environmental conservation.",
-        "He is globally known as the host of the long-running science and nature television series 'The Nature of Things'.",
-        "He is a prominent climate activist, author, and recipient of the Order of Canada."
+        "Born in Guelph, Ontario, she studied engineering physics at McMaster University.",
+        "As a graduate student in Rochester, New York, she worked with Gérard Mourou on very short, very powerful laser pulses.",
+        "Their technique, chirped pulse amplification, is used in laser eye surgery.",
+        "In 2018, this University of Waterloo professor became the third woman to win the Nobel Prize in Physics."
       ],
-      "notes": "David Suzuki is a science broadcaster and environmental activist who has spent decades educating the public about ecology and sustainability."
+      "notes": "The two women who won the physics prize before Strickland were Marie Curie in 1903 and Maria Goeppert Mayer in 1963.",
+      "accept": [
+        "Strickland"
+      ]
     },
     {
       "id": 7,
       "roundName": "Round 2: Minds & Missions",
       "roundNum": 2,
       "qNum": 2,
-      "canadian": "Chris Hadfield",
+      "canadian": "Roberta Bondar",
       "facts": [
-        "He was the first Canadian astronaut to perform a spacewalk (extravehicular activity).",
-        "In 2013, he served as the Commander of the International Space Station.",
-        "Gained viral fame by recording a cover of David Bowie's 'Space Oddity' while in orbit.",
-        "He was a fighter pilot in the Royal Canadian Air Force, intercepting Soviet bombers."
+        "Born in Sault Ste. Marie, Ontario, she trained as a doctor and became the first neurologist in space.",
+        "After her time as an astronaut, she became known for her landscape and nature photography.",
+        "Flew aboard Space Shuttle Discovery for eight days in January 1992.",
+        "She was the first Canadian woman in space."
       ],
-      "notes": "Hadfield spent 166 days in space. His rendition of 'Space Oddity' has over 50 million views on YouTube and was praised by David Bowie himself."
+      "notes": "Bondar was one of the six astronauts Canada chose in 1983. Her mission, STS-42, studied how living things respond to weightlessness.",
+      "accept": [
+        "Bondar"
+      ]
     },
     {
       "id": 8,
@@ -741,11 +914,15 @@
       "canadian": "Geoffrey Hinton",
       "facts": [
         "Born in London, England, he became a leading AI researcher based at the University of Toronto.",
-        "Co-invented backpropagation and deep learning techniques that power modern artificial intelligence.",
-        "Shared the 2018 Turing Award, computing's highest honour, for breakthroughs in neural networks.",
+        "Helped popularize backpropagation and developed deep learning techniques that power modern artificial intelligence.",
+        "Shared the 2018 Turing Award and the 2024 Nobel Prize in Physics for breakthroughs in neural networks.",
         "Worked at Google and later warned publicly about the risks of advanced AI systems."
       ],
-      "notes": "Geoffrey Hinton is often called the 'Godfather of AI' and helped establish Toronto as a world centre for machine learning research."
+      "notes": "Geoffrey Hinton is often called the 'Godfather of AI' and helped establish Toronto as a world centre for machine learning research.",
+      "accept": [
+        "Hinton",
+        "Geoff Hinton"
+      ]
     },
     {
       "id": 9,
@@ -759,22 +936,28 @@
         "Also funded the Institute for Quantum Computing at the University of Waterloo.",
         "Received the Order of Canada for contributions to technology and scientific research philanthropy."
       ],
-      "notes": "Mike Lazaridis transformed Waterloo into a global tech and research hub through both entrepreneurship and major philanthropic investments in physics."
+      "notes": "Mike Lazaridis transformed Waterloo into a global tech and research hub through both entrepreneurship and major philanthropic investments in physics.",
+      "accept": [
+        "Lazaridis"
+      ]
     },
     {
       "id": 10,
       "roundName": "Round 2: Minds & Missions",
       "roundNum": 2,
       "qNum": 5,
-      "canadian": "DeepMind Toronto",
+      "canadian": "Abraham Gesner",
       "facts": [
-        "A research office of DeepMind, the AI company owned by Google, located in downtown Toronto.",
-        "Opened in 2017 to tap into Canada's world-class talent pool in machine learning and AI.",
-        "Works on fundamental AI research including reinforcement learning and protein structure prediction.",
-        "Part of a broader AI ecosystem anchored by the Vector Institute and the University of Toronto."
+        "Born in Nova Scotia in 1797, he trained as a doctor in London but cared more about rocks.",
+        "Became New Brunswick's provincial geologist and opened one of Canada's first public museums, in Saint John.",
+        "Found a way to distil a clean-burning lamp fuel, which helped end the demand for whale oil.",
+        "He gave that fuel its name: kerosene."
       ],
-      "notes": "DeepMind Toronto reflects Canada's status as a global AI powerhouse, attracting top researchers from around the world.",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/DeepMind_logo.png/440px-DeepMind_logo.png"
+      "notes": "Gesner's collection became part of what is now the New Brunswick Museum. He is often called a founder of the modern petroleum industry.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/DeepMind_logo.png/440px-DeepMind_logo.png",
+      "accept": [
+        "Gesner"
+      ]
     },
     {
       "id": 11,
@@ -785,11 +968,15 @@
       "facts": [
         "A larger, more advanced robotic arm installed on the International Space Station in 2001.",
         "Built by MacDonald, Dettwiler and Associates (MDA) in Brampton, Ontario, for the Canadian Space Agency.",
-        "Can move across the station on a Mobile Base System, unlike the original shuttle-mounted Canadarm.",
+        "Can move across the station on a Mobile Base System, unlike the shuttle-mounted arm that came before it.",
         "Regularly captures visiting cargo spacecraft and assists astronauts during complex spacewalks."
       ],
       "notes": "Canadarm2 remains Canada's most visible contribution to the ISS and a symbol of Canadian excellence in space robotics.",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Canadarm2_iss.jpg/440px-Canadarm2_iss.jpg"
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Canadarm2_iss.jpg/440px-Canadarm2_iss.jpg",
+      "accept": [
+        "Canadarm 2",
+        "Canada Arm 2"
+      ]
     }
   ]
 }

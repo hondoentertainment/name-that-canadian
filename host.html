@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -10,6 +10,8 @@
   <meta name="description" content="Host controls for Name That Canadian trivia game.">
   <meta name="theme-color" content="#060913">
   <meta name="robots" content="noindex">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="mobile-only-app host-page" data-page="host" data-theme="midnight">
@@ -29,9 +31,10 @@
         <header class="host-top-bar">
           <div>
             <h1 class="mobile-app-title">Host Controls</h1>
-            <p class="mobile-app-desc">Show link: <a href="index.html" target="_blank" rel="noopener">index.html</a></p>
+            <p class="mobile-app-desc">Open the display, then drag it to your TV or projector. <a href="solo.html">Play solo</a></p>
+            <button id="open-display-btn" type="button" class="btn btn-outline btn-sm">📺 Open display window</button>
           </div>
-          <div id="solo-admin-sync-status" class="sync-indicator disconnected">Display Offline</div>
+          <div id="solo-admin-sync-status" class="sync-indicator disconnected">Display not open</div>
         </header>
 
         <section class="host-command-deck" aria-label="Live round controls">
@@ -144,7 +147,7 @@
         <div class="admin-panel-card">
           <div class="admin-panel-title">
             🔊 Soundboard
-            <button id="solo-admin-mute-btn" class="btn btn-outline btn-sm">🔊 Mute</button>
+            <button id="solo-admin-mute-btn" class="btn btn-outline btn-sm">🔊 Mute this window</button>
           </div>
           <div class="soundboard-grid">
             <button class="btn btn-outline solo-admin-sound-btn" data-sound="correct">⭐ Correct</button>
@@ -183,6 +186,7 @@
   </div>
 
   <script src="js/config.js"></script>
+  <script src="js/game-logic.js"></script>
   <script src="audio.js"></script>
   <script src="sync.js"></script>
   <script src="app.js"></script>
