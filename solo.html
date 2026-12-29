@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Play solo — Name That Canadian</title>
+  <meta name="description" content="Guess the Canadian from four hints. Play today's puzzle or a full pack on your own.">
+  <meta name="theme-color" content="#060913">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="mobile-only-app solo-page" data-page="solo" data-theme="midnight">
+  <main>
+    <header class="solo-header">
+      <a class="presenter-branding" href="index.html">NAME THAT <span>CANADIAN</span></a>
+      <a class="btn btn-outline btn-sm" href="host.html">Host a game</a>
+    </header>
+    <div id="solo-root"><p class="solo-lede">Loading questions…</p></div>
+  </main>
+  <script src="js/game-logic.js"></script>
+  <script src="js/solo.js"></script>
+</body>
+</html>

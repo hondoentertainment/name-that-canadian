@@ -1,4 +1,6 @@
-/* global QUESTIONS_PER_ROUND, FINAL_ROUND_NUM, TIMER_OPTIONS, WIKI_IMAGE_OVERRIDES, ROUND_OVERLAY_COPY, KEYBOARD_SHORTCUTS */
+/* global GameLogic, WIKI_IMAGE_OVERRIDES, ROUND_OVERLAY_COPY */
+
+const { escapeHtml, positionLabel } = GameLogic;
 
 let CATEGORIES = {};
 let CATEGORY_META = {};
@@ -42,24 +44,8 @@ function shouldSyncToPresenter() {
   return isHostPage;
 }
 
-function shuffleArray(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
 function buildQuestionOrder(categoryKey) {
-  const base = CATEGORIES[categoryKey] || [];
-  const r1 = [], r2 = [], fin = [];
-  base.forEach((q, i) => {
-    if (q.roundNum === 1) r1.push(i);
-    else if (q.roundNum === 2) r2.push(i);
-    else fin.push(i);
-  });
-  return [...shuffleArray(r1), ...shuffleArray(r2), ...fin];
+  return GameLogic.buildQuestionOrder(CATEGORIES[categoryKey] || []);
 }
 
 function getBaseQuestions() {
@@ -84,17 +70,6 @@ function applyTimerDuration() {
   gameState.timerDuration = d;
   gameState.timeLeft = d;
   gameState.timerMax = d;
-}
-
-function getRevealThresholds() {
-  const max = gameState.timerMax || getTimerDuration();
-  return {
-    t2: Math.floor(max * 0.75),
-    t2Low: Math.floor(max * 0.5) + 1,
-    t3: Math.floor(max * 0.5),
-    t3Low: Math.floor(max * 0.25) + 1,
-    t4: Math.floor(max * 0.25)
-  };
 }
 
 async function loadCategories() {
@@ -137,7 +112,7 @@ function loadState() {
       if (base.length && gameState.currentQuestionIndex >= base.length) {
         gameState.currentQuestionIndex = 0;
       }
-      if (window.gameAudio) window.gameAudio.setMuted(gameState.muted);
+      if (window.gameAudio && isHostPage) window.gameAudio.setMuted(gameState.muted);
     } catch (e) {
       console.error('Error loading saved state', e);
     }
@@ -191,7 +166,6 @@ function startTimer() {
   timerInterval = setInterval(() => {
     let nextTime = gameState.timeLeft - 1;
     let nextRevealed = gameState.revealedFacts;
-    const th = getRevealThresholds();
 
     if (nextTime < 0) {
       stopTimerInterval();
@@ -201,7 +175,6 @@ function startTimer() {
       gameState.answerRevealed = true;
       if (window.gameAudio) window.gameAudio.playIncorrect();
       if (shouldSyncToPresenter()) window.gameSync.triggerSound('incorrect');
-      checkGameEnd();
       saveState();
       broadcastState();
       render();
@@ -217,14 +190,9 @@ function startTimer() {
     }
 
     if (gameState.autoReveal) {
-      if (nextTime <= th.t2 && nextTime >= th.t2Low && nextRevealed < 2) {
-        nextRevealed = 2;
-        triggerLocalAndRemoteSound('reveal');
-      } else if (nextTime <= th.t3 && nextTime >= th.t3Low && nextRevealed < 3) {
-        nextRevealed = 3;
-        triggerLocalAndRemoteSound('reveal');
-      } else if (nextTime <= th.t4 && nextTime > 0 && nextRevealed < 4) {
-        nextRevealed = 4;
+      const due = GameLogic.autoRevealCount(nextTime, gameState.timerMax || getTimerDuration());
+      if (due > nextRevealed) {
+        nextRevealed = due;
         triggerLocalAndRemoteSound('reveal');
       }
     }
@@ -288,20 +256,16 @@ function triggerLocalAndRemoteSound(soundName) {
   if (shouldSyncToPresenter()) window.gameSync.triggerSound(soundName);
 }
 
+function namedOverlay(type) {
+  return type ? { type, ...ROUND_OVERLAY_COPY[type] } : null;
+}
+
 function getTransitionOverlay(targetIdx) {
-  const qs = getQuestions();
-  if (targetIdx <= 0 || targetIdx >= qs.length) return null;
-  const q = qs[targetIdx];
-  if (targetIdx === 5 && q.roundNum === 2 && q.qNum === 1) return { type: 'round2_start', ...ROUND_OVERLAY_COPY.round2_start };
-  if (targetIdx === 10 && q.roundNum === FINAL_ROUND_NUM) return { type: 'final_intro', ...ROUND_OVERLAY_COPY.final_intro };
-  return null;
+  return namedOverlay(GameLogic.overlayBefore(targetIdx));
 }
 
 function getTransitionOverlayAfter(currentIdx) {
-  const qs = getQuestions();
-  if (currentIdx === 4 && qs[4]?.roundNum === 1) return { type: 'round1_end', ...ROUND_OVERLAY_COPY.round1_end };
-  if (currentIdx === 9 && qs[9]?.roundNum === 2) return { type: 'round2_end', ...ROUND_OVERLAY_COPY.round2_end };
-  return null;
+  return namedOverlay(GameLogic.overlayAfter(currentIdx));
 }
 
 function showScreenOverlay(overlay, pendingIdx) {
@@ -336,10 +300,8 @@ function showPodium() {
   render();
 }
 
-function checkGameEnd() {
-  if (gameState.currentQuestionIndex === getQuestions().length - 1 && gameState.answerRevealed) {
-    showPodium();
-  }
+function isLastQuestion() {
+  return gameState.currentQuestionIndex === getQuestions().length - 1;
 }
 
 function selectQuestion(idx, options = {}) {
@@ -370,8 +332,12 @@ function selectQuestion(idx, options = {}) {
 
 function goToNextQuestion() {
   const idx = gameState.currentQuestionIndex;
+  if (isLastQuestion()) {
+    // The final answer stays on screen, and points can be awarded, until the host moves on.
+    if (gameState.answerRevealed && !gameState.screenOverlay) showPodium();
+    return;
+  }
   const nextIdx = Math.min(getQuestions().length - 1, idx + 1);
-  if (nextIdx === idx) return;
 
   if (gameState.answerRevealed) {
     const afterOverlay = getTransitionOverlayAfter(idx);
@@ -405,7 +371,6 @@ function revealAnswer() {
   saveState();
   broadcastState();
   render();
-  checkGameEnd();
 }
 
 function adjustTime(amount) {
@@ -459,6 +424,10 @@ function toggleShuffle(enabled) {
     gameState.questionOrder = [];
   }
   gameState.currentQuestionIndex = 0;
+  gameState.gameComplete = false;
+  gameState.screenOverlay = null;
+  gameState.pendingQuestionIndex = null;
+  setQuestionIdle();
   saveState();
   broadcastState();
   render();
@@ -631,7 +600,7 @@ function renderScreenOverlay(targetPrefix) {
       podiumEl.innerHTML = sorted.map((t, i) => `
         <div class="podium-entry ${i < 3 ? 'podium-top' : ''}">
           <span class="podium-rank">${medals[i] || `#${i + 1}`}</span>
-          <span class="podium-name">${t.name}</span>
+          <span class="podium-name">${escapeHtml(t.name)}</span>
           <span class="podium-score">${t.score} pts</span>
         </div>
       `).join('');
@@ -652,11 +621,9 @@ function renderPresenterScreen(targetPrefix) {
   document.getElementById(`${targetPrefix}-round-name`).textContent = question.roundName;
   const qNumEl = document.getElementById(`${targetPrefix}-q-num`);
   if (!gameState.roundStarted && !gameState.screenOverlay) {
-    qNumEl.textContent = 'Waiting for host to start…';
+    qNumEl.textContent = 'Waiting for the host';
   } else {
-    qNumEl.textContent = question.roundNum === FINAL_ROUND_NUM
-      ? 'Final Showstopper'
-      : `Question ${question.qNum} of ${QUESTIONS_PER_ROUND}`;
+    qNumEl.textContent = positionLabel(gameState.currentQuestionIndex);
   }
 
   const timeLeft = gameState.timeLeft;
@@ -689,8 +656,8 @@ function renderPresenterScreen(targetPrefix) {
     const card = document.createElement('div');
     card.className = `fact-card ${isRevealed ? 'revealed' : 'locked'}`;
     card.innerHTML = isRevealed
-      ? `<div class="fact-badge">${factNum}</div><div class="fact-text">${factText}</div>`
-      : `<div class="fact-badge locked"><span class="lock-icon">🔒</span></div><div class="fact-text locked-text">Fact Locked</div>`;
+      ? `<div class="fact-badge">${factNum}</div><div class="fact-text">${escapeHtml(factText)}</div>`
+      : `<div class="fact-badge locked"><span class="lock-icon">🔒</span></div><div class="fact-text locked-text">Hint locked</div>`;
     factsContainer.appendChild(card);
   });
 
@@ -729,7 +696,7 @@ function renderPresenterScreen(targetPrefix) {
         entry.innerHTML = `
           <div class="leaderboard-rank-info">
             <span class="leaderboard-rank">${index === 0 ? '👑' : `#${index + 1}`}</span>
-            <span class="leaderboard-team-name">${team.name}</span>
+            <span class="leaderboard-team-name">${escapeHtml(team.name)}</span>
           </div>
           <span class="leaderboard-score">${team.score} pts</span>`;
         entriesContainer.appendChild(entry);
@@ -774,9 +741,7 @@ function renderAdminScreen(targetPrefix) {
   const nowQ = document.getElementById(`${targetPrefix}-now-q`);
   if (nowRound) nowRound.textContent = question.roundName;
   if (nowQ) {
-    nowQ.textContent = question.roundNum === FINAL_ROUND_NUM
-      ? 'Final Showstopper'
-      : `Question ${question.qNum} of ${QUESTIONS_PER_ROUND}`;
+    nowQ.textContent = positionLabel(gameState.currentQuestionIndex);
   }
 
   const prevBtn = document.getElementById(`${targetPrefix}-prev-q-btn`);
@@ -784,7 +749,10 @@ function renderAdminScreen(targetPrefix) {
   const resetBtn = document.getElementById(`${targetPrefix}-reset-q-btn`);
   const blocked = !!gameState.screenOverlay;
   if (prevBtn) prevBtn.disabled = blocked || gameState.currentQuestionIndex <= 0;
-  if (nextBtn) nextBtn.disabled = blocked || gameState.currentQuestionIndex >= getQuestions().length - 1;
+  if (nextBtn) {
+    nextBtn.disabled = blocked || (isLastQuestion() && !gameState.answerRevealed);
+    nextBtn.textContent = isLastQuestion() ? '🏆 Final scores' : 'Next ➡️';
+  }
   if (resetBtn) resetBtn.disabled = blocked;
 
   const nextFactBtn = document.getElementById(`${targetPrefix}-next-fact-btn`);
@@ -808,7 +776,7 @@ function renderAdminScreen(targetPrefix) {
   const cheatTitle = document.getElementById(`${targetPrefix}-cheat-title`);
   const cheatRound = document.getElementById(`${targetPrefix}-cheat-round`);
   const cheatNotes = document.getElementById(`${targetPrefix}-cheat-notes`);
-  if (cheatTitle) cheatTitle.textContent = `Q${question.id}: ${question.canadian}`;
+  if (cheatTitle) cheatTitle.textContent = `Q${gameState.currentQuestionIndex + 1}: ${question.canadian}`;
   if (cheatRound) cheatRound.textContent = question.roundName;
   if (cheatNotes) cheatNotes.textContent = question.notes;
 
@@ -818,7 +786,7 @@ function renderAdminScreen(targetPrefix) {
     question.facts.forEach((fact, i) => {
       const li = document.createElement('li');
       li.className = gameState.revealedFacts > i ? 'revealed' : 'locked';
-      li.innerHTML = `<strong>Fact ${i + 1}:</strong> ${fact}`;
+      li.innerHTML = `<strong>Hint ${i + 1}:</strong> ${escapeHtml(fact)}`;
       cheatFactsList.appendChild(li);
     });
   }
@@ -836,14 +804,15 @@ function renderAdminScreen(targetPrefix) {
   if (qList) {
     qList.innerHTML = '';
     getQuestions().forEach((q, idx) => {
-      const card = document.createElement('div');
+      const card = document.createElement('button');
+      card.type = 'button';
       card.className = `admin-q-item ${gameState.currentQuestionIndex === idx ? 'active' : ''}`;
       card.onclick = () => selectQuestion(idx);
       card.innerHTML = `
-        <div class="q-num-badge">Q${q.id}</div>
+        <div class="q-num-badge">Q${idx + 1}</div>
         <div class="q-info">
-          <div class="q-name">${q.canadian}</div>
-          <div class="q-round">${q.roundNum === FINAL_ROUND_NUM ? 'Final' : 'Round ' + q.roundNum}</div>
+          <div class="q-name">${escapeHtml(q.canadian)}</div>
+          <div class="q-round">${q.roundNum === GameLogic.FINAL_ROUND ? 'Final' : 'Round ' + q.roundNum}</div>
         </div>`;
       qList.appendChild(card);
     });
@@ -851,7 +820,7 @@ function renderAdminScreen(targetPrefix) {
 
   const muteBtn = document.getElementById(`${targetPrefix}-mute-btn`);
   if (muteBtn) {
-    muteBtn.innerHTML = gameState.muted ? '🔇 Unmute Controller' : '🔊 Mute Controller';
+    muteBtn.innerHTML = gameState.muted ? '🔇 Unmute this window' : '🔊 Mute this window';
     muteBtn.className = gameState.muted ? 'btn btn-outline btn-active-red' : 'btn btn-outline';
   }
 
@@ -859,10 +828,10 @@ function renderAdminScreen(targetPrefix) {
   if (syncStatus && window.gameSync) {
     if (window.gameSync.isPresenterConnected) {
       syncStatus.className = 'sync-indicator connected';
-      syncStatus.innerHTML = "<span class='pulse-dot'></span> Display Connected";
+      syncStatus.innerHTML = "<span class='pulse-dot'></span> Display connected";
     } else {
       syncStatus.className = 'sync-indicator disconnected';
-      syncStatus.innerHTML = 'Display Offline — open the show link on your TV';
+      syncStatus.innerHTML = 'Display not open';
     }
   } else if (syncStatus) {
     syncStatus.classList.add('hidden');
@@ -887,15 +856,16 @@ function renderAdminScreen(targetPrefix) {
 
   const awardPanel = document.getElementById(`${targetPrefix}-award-panel`);
   if (awardPanel) {
-    awardPanel.classList.toggle('hidden', !gameState.answerRevealed || !!gameState.screenOverlay);
+    awardPanel.classList.toggle('hidden', !gameState.answerRevealed || !!gameState.screenOverlay || !gameState.teams?.length);
     if (gameState.answerRevealed && gameState.teams?.length) {
+      const [half, full] = GameLogic.awardOptions(gameState.currentQuestionIndex);
       awardPanel.innerHTML = `<div class="award-panel-title">⭐ Award Points</div>
         <div class="award-buttons">${gameState.teams.map(t => `
           <div class="award-team-row">
-            <span>${t.name}</span>
+            <span>${escapeHtml(t.name)}</span>
             <div>
-              <button class="btn btn-outline btn-sm" onclick="awardTeam('${t.id}', 5)">+5</button>
-              <button class="btn btn-success btn-sm" onclick="awardTeam('${t.id}', 10)">+10</button>
+              <button class="btn btn-outline btn-sm" onclick="awardTeam('${t.id}', ${half})">+${half}</button>
+              <button class="btn btn-success btn-sm" onclick="awardTeam('${t.id}', ${full})">+${full}</button>
             </div>
           </div>`).join('')}</div>`;
     }
@@ -909,12 +879,12 @@ function renderAdminScreen(targetPrefix) {
         const row = document.createElement('div');
         row.className = 'team-manager-row';
         row.innerHTML = `
-          <span class="team-name">${team.name}</span>
+          <span class="team-name">${escapeHtml(team.name)}</span>
           <div class="team-score-controls">
             <button class="btn btn-outline btn-sm" onclick="adjustScore('${team.id}', -10)">-10</button>
             <span class="team-score">${team.score}</span>
             <button class="btn btn-outline btn-sm" onclick="adjustScore('${team.id}', 10)">+10</button>
-            <button class="btn btn-outline btn-active-red btn-sm" onclick="removeTeam('${team.id}')">🗑️</button>
+            <button class="btn btn-outline btn-active-red btn-sm" aria-label="Remove ${escapeHtml(team.name)}" onclick="removeTeam('${team.id}')">🗑️</button>
           </div>`;
         teamsList.appendChild(row);
       });
@@ -1136,6 +1106,7 @@ function setupThemePicker() {
       gameState.theme = btn.dataset.themeOption;
       applyTheme(gameState.theme);
       saveState();
+      broadcastState();
       document.querySelectorAll('[data-theme-option]').forEach(b => {
         b.classList.toggle('active', b.dataset.themeOption === gameState.theme);
       });
@@ -1144,6 +1115,7 @@ function setupThemePicker() {
   document.getElementById('big-text-toggle')?.addEventListener('change', e => {
     gameState.bigText = e.target.checked;
     saveState();
+    broadcastState();
     render();
   });
   const bigTextEl = document.getElementById('big-text-toggle');
@@ -1183,6 +1155,9 @@ async function initApp() {
     setupThemePicker();
     setupMobileHostDock('solo-admin');
     setupKeyboardShortcuts();
+    document.getElementById('open-display-btn')?.addEventListener('click', () => {
+      window.open('index.html', 'ntc-display', 'popup,width=1280,height=720');
+    });
 
     getQuestions().forEach(q => prefetchWikipediaImage(q.canadian, q.imageUrl));
 
@@ -1197,7 +1172,7 @@ async function initApp() {
       window.gameSync.onStateReceived(remoteState => {
         gameState = { ...remoteState, view: 'show' };
         applyTheme(gameState.theme);
-        if (window.gameAudio) window.gameAudio.setMuted(gameState.muted);
+        document.body.classList.add('has-host');
         render();
       });
       window.gameSync.onSoundReceived(soundName => {

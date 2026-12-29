@@ -44,7 +44,7 @@ body {
 
 /* Background Atmosphere */
 .ambient-glow-1 {
-  position: absolute;
+  position: fixed;
   top: -10%;
   left: -10%;
   width: 50%;
@@ -56,7 +56,7 @@ body {
 }
 
 .ambient-glow-2 {
-  position: absolute;
+  position: fixed;
   bottom: -10%;
   right: -10%;
   width: 60%;
@@ -2688,3 +2688,335 @@ body.mobile-only-app.big-text .fact-text {
   font-size: 1.2rem;
 }
 
+/* ===== Audience display layout ===== */
+.timer-circle {
+  flex-shrink: 0;
+}
+
+.timer-circle svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+body.audience-page .show-layout {
+  display: flex;
+  flex-direction: column;
+}
+
+body.audience-page .presenter-header {
+  width: min(1280px, 100%);
+  margin: 0 auto 1rem;
+}
+
+body.audience-page .presenter-container {
+  flex: 1;
+  height: auto;
+  width: min(1280px, 100%);
+  margin: 0 auto;
+  padding: 0;
+}
+
+body.audience-page .presenter-main {
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 320px);
+  grid-template-rows: auto auto;
+  align-content: center;
+  gap: 2rem 3rem;
+}
+
+body.audience-page .presenter-facts-layout {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+body.audience-page .presenter-timer-layout {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+body.audience-page .presenter-leaderboard-container {
+  grid-column: 2;
+  grid-row: 2;
+  width: 100%;
+}
+
+body.audience-page .presenter-leaderboard-container.hidden {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  body.audience-page .presenter-main {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 1rem;
+  }
+
+  body.audience-page .presenter-timer-layout {
+    order: -1;
+  }
+}
+
+/* Welcome panel: shown until a host window is connected */
+.start-panel {
+  width: min(1280px, 100%);
+  margin: auto;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.start-panel h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2.25rem, 7vw, 4rem);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.start-panel p {
+  color: var(--text-secondary);
+  font-size: 1.15rem;
+}
+
+.start-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 2rem 0;
+}
+
+.start-actions .btn,
+.solo-page a.btn {
+  text-decoration: none;
+}
+
+.start-panel .start-note {
+  font-size: 0.95rem;
+}
+
+body.has-host .start-panel,
+body.audience-page:not(.has-host) .presenter-container,
+body.audience-page:not(.has-host) .presenter-round-info {
+  display: none;
+}
+
+/* Host page */
+.host-top-bar .btn {
+  margin-top: 0.5rem;
+}
+
+.category-selector-card .form-select {
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.6rem 0.75rem;
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+}
+
+button.admin-q-item {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+
+:is(a, button, input, select):focus-visible {
+  outline: 3px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+/* ===== Solo play ===== */
+.solo-page main {
+  width: min(680px, 100%);
+  margin: 0 auto;
+  padding: 1rem 1rem 3rem;
+}
+
+.solo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0 1.25rem;
+}
+
+.solo-header a {
+  text-decoration: none;
+}
+
+.solo-page h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2rem;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.solo-lede {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.pack-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.pack-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-height: 64px;
+  padding: 1rem 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.pack-btn:hover {
+  background: var(--bg-card-hover);
+}
+
+.pack-btn.daily {
+  border-color: var(--accent-gold);
+  margin-bottom: 1rem;
+}
+
+.pack-btn small {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.solo-status {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-secondary);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.solo-hints {
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.solo-hints li {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  padding: 0.9rem 1rem;
+  line-height: 1.45;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+}
+
+.solo-hints .fact-badge {
+  width: 32px;
+  height: 32px;
+  font-size: 1rem;
+  margin-right: 1rem;
+}
+
+.solo-hints .waiting {
+  color: var(--text-secondary);
+  border-style: dashed;
+  background: none;
+}
+
+.guess-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.guess-row .form-input {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.05rem;
+  padding: 0.75rem 1rem;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+}
+
+.solo-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.solo-feedback {
+  min-height: 1.6em;
+  margin: 0.75rem 0;
+  font-weight: 600;
+  color: var(--accent-gold);
+}
+
+.solo-answer {
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--accent-gold);
+  background: var(--bg-card);
+}
+
+.solo-answer.won {
+  border-color: var(--accent-emerald);
+}
+
+.solo-answer h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.75rem;
+}
+
+.solo-answer p {
+  margin-top: 0.5rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.solo-review {
+  list-style: none;
+  margin: 1.25rem 0;
+}
+
+.solo-review li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.switch input:focus-visible + .slider {
+  outline: 3px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+.solo-page .presenter-branding {
+  white-space: nowrap;
+  font-size: clamp(0.95rem, 4.5vw, 1.25rem);
+}
+
+.solo-header .btn {
+  white-space: nowrap;
+}
+
+.solo-answer + .btn {
+  width: 100%;
+  margin-bottom: 1.5rem;
+}

@@ -10,6 +10,8 @@
   <meta name="description" content="Live Canadian trivia game show — watch the hints and guess the answer!">
   <meta name="theme-color" content="#060913">
   <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="mobile-only-app audience-page" data-page="show" data-theme="midnight">
@@ -32,6 +34,17 @@
         </div>
       </div>
 
+      <div class="start-panel">
+        <h1>Four hints. One Canadian.</h1>
+        <p>Guess who or what it is before the hints run out.</p>
+        <div class="start-actions">
+          <a class="btn btn-primary btn-glow" href="solo.html?daily">🍁 Today's Canadian</a>
+          <a class="btn btn-outline" href="solo.html">Play on your own</a>
+          <a class="btn btn-outline" href="host.html">Host a game night</a>
+        </div>
+        <p class="start-note">Hosting? This page turns into the audience screen once host controls are open in another window.</p>
+      </div>
+
       <div class="presenter-container">
         <div class="presenter-main">
           <div id="solo-presenter-facts-container" class="presenter-facts-layout"></div>
@@ -41,7 +54,7 @@
           </div>
           <div class="presenter-timer-layout">
             <div id="solo-presenter-timer" class="timer-circle">
-              <svg>
+              <svg viewBox="0 0 140 140" aria-hidden="true">
                 <circle class="bg-circle" cx="70" cy="70" r="54"></circle>
                 <circle id="solo-presenter-timer-ring" class="progress-circle" cx="70" cy="70" r="54" stroke-dasharray="340" stroke-dashoffset="0"></circle>
               </svg>
@@ -73,6 +86,7 @@
   </div>
 
   <script src="js/config.js"></script>
+  <script src="js/game-logic.js"></script>
   <script src="audio.js"></script>
   <script src="sync.js"></script>
   <script src="app.js"></script>
