@@ -109,7 +109,7 @@
     }
 
     drop(link) {
-      if (!this.links.delete(link)) return;
+      if (this.closed || !this.links.delete(link)) return;
       link.conn.close();
       this.handlers.onLeave(link);
     }
@@ -146,6 +146,8 @@
       Object.assign(this, { code, hello, onMessage, onStatus, closed: false, everConnected: false });
       this.connect();
       this.pinger = setInterval(() => this.send({ type: 'ping' }), 3000);
+      // Say goodbye when the page closes, so the host does not wait for the silence to be noticed.
+      window.addEventListener('pagehide', () => this.conn?.close());
     }
 
     async connect() {
@@ -160,7 +162,7 @@
       }
       if (this.closed) { peer.destroy(); return; }
       this.peer = peer;
-      const attempt = setTimeout(() => this.again('missing'), 10000);
+      const attempt = setTimeout(() => this.again(this.everConnected ? 'lost' : 'missing'), 10000);
       peer.on('open', () => {
         const conn = peer.connect(PREFIX + this.code, { reliable: true });
         this.conn = conn;

@@ -71,12 +71,15 @@
     history.replaceState(null, '', `?room=${code}`);
     root.innerHTML = '<h1>Joining…</h1>';
     keepAwake();
+    let fresh = true;
     guest = new Room.RoomGuest(code, {
-      hello: () => ({ type: 'join', token: player.token, name: player.name }),
+      // `fresh` is true only when the player pressed Join, not on a later reconnect.
+      hello: () => ({ type: 'join', token: player.token, name: player.name, fresh }),
       onMessage: message => {
         if (message?.type === 'full') {
           showForm('This game is full.');
         } else if (message?.type === 'view') {
+          fresh = false;
           draw(message.view);
         }
       },

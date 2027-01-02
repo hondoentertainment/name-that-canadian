@@ -132,4 +132,30 @@ test('a wrong code and a removed player both get a clear message', async ({ page
   const ann = await phone(browser, baseURL, code, 'Ann');
   await page.getByRole('button', { name: 'Remove Ann' }).click();
   await expect(ann.getByRole('alert')).toContainText('removed you');
+  // Joining again on purpose is allowed.
+  await ann.getByRole('button', { name: 'Join' }).click();
+  await live(ann, "You're in, Ann");
+});
+
+test('replaying a question never pays twice, and a phone that leaves is not waited for', async ({ page, browser, baseURL }) => {
+  const code = await openRoom(page);
+  const ann = await phone(browser, baseURL, code, 'Ann');
+  const bo = await phone(browser, baseURL, code, 'Bo');
+  const start = page.locator('#solo-admin-play-btn');
+  await start.click();
+  await guess(ann, 'Ryan Reynolds');
+  await live(ann, 'Correct! +10');
+  await bo.close();
+  // A phone that just goes silent is noticed within about 16 seconds.
+  await expect(ann.locator('#join-root')).toContainText('You got it for 10 points', { timeout: 20000 });
+
+  await page.locator('#solo-admin-next-q-btn').click();
+  await page.locator('#solo-admin-prev-q-btn').click();
+  await live(ann, "You're in, Ann");
+  await expect(ann.locator('#join-score')).toHaveText('Ann: 10');
+  await start.click();
+  await expect(ann.locator('#join-score')).toHaveText('Ann: 0');
+  await guess(ann, 'Ryan Reynolds');
+  await live(ann, 'You got it for 10 points');
+  await expect(ann.locator('#join-score')).toHaveText('Ann: 10');
 });

@@ -35,7 +35,8 @@ const DEFAULT_STATE = {
   pendingQuestionIndex: null,
   gameComplete: false,
   room: null,
-  guesses: {}
+  guesses: {},
+  earned: {}
 };
 
 function getWikiSearchTitle(name) {
@@ -161,7 +162,7 @@ function openRoom(code = RoomLogic.makeCode()) {
       const team = gameState.teams.find(t => t.id === link.teamId);
       const stillHere = [...roomHost.links].some(l => l.teamId === link.teamId);
       if (team && !stillHere) team.online = false;
-      commit();
+      commitOrReveal();
     }
   });
   saveRoom();
@@ -197,6 +198,12 @@ function commit() {
   render();
 }
 
+/** Once every connected phone has the answer there is nothing left to wait for. */
+function commitOrReveal() {
+  if (RoomLogic.isOpen(gameState) && RoomLogic.everyoneHasIt(gameState)) revealAnswer({ quiet: true });
+  else commit();
+}
+
 function handleRoomMessage(link, message) {
   if (message.type === 'display') {
     link.isDisplay = true;
@@ -207,6 +214,11 @@ function handleRoomMessage(link, message) {
     const token = String(message.token || '').slice(0, 64);
     const name = RoomLogic.cleanName(message.name);
     if (!token || !name) return;
+    // A removed phone must be asked to join again by its player, not slip back in on a reconnect.
+    if (phoneTokens[token] === null && !message.fresh) {
+      roomHost.send(link, { type: 'view', view: { phase: 'removed' } });
+      return;
+    }
     let team = gameState.teams.find(t => t.id === phoneTokens[token]);
     if (!team) {
       if (gameState.teams.filter(t => t.phone).length >= RoomLogic.MAX_PLAYERS) {
@@ -230,9 +242,12 @@ function handleRoomMessage(link, message) {
     if (!record) return;
     gameState.guesses = { ...gameState.guesses, [team.id]: record };
     team.score += record.points;
+    if (record.points) {
+      const key = question.canadian;
+      gameState.earned = { ...gameState.earned, [key]: { ...gameState.earned?.[key], [team.id]: record.points } };
+    }
     if (record.correct) triggerLocalAndRemoteSound('correct');
-    if (RoomLogic.everyoneHasIt(gameState)) revealAnswer({ quiet: true });
-    else commit();
+    commitOrReveal();
   }
 }
 
@@ -572,9 +587,12 @@ function addTeam(name) {
 function removeTeam(id) {
   if (!gameState.teams) return;
   gameState.teams = gameState.teams.filter(t => t.id !== id);
-  saveState();
-  broadcastState();
-  render();
+  const token = Object.keys(phoneTokens).find(k => phoneTokens[k] === id);
+  if (token) {
+    phoneTokens[token] = null;
+    saveRoom();
+  }
+  commitOrReveal();
 }
 
 function adjustScore(id, amount) {
@@ -596,10 +614,8 @@ function awardTeam(id, amount) {
 function clearScores() {
   if (!gameState.teams) return;
   gameState.teams.forEach(t => { t.score = 0; });
-  // Nothing is left to take back if this question is restarted.
-  gameState.guesses = Object.fromEntries(
-    Object.entries(gameState.guesses || {}).map(([id, g]) => [id, { ...g, points: 0 }])
-  );
+  // Nothing is left to take back if a question is replayed.
+  gameState.earned = {};
   saveState();
   broadcastState();
   render();
@@ -652,7 +668,13 @@ function resetGame() {
 
 /** Replaying a question starts it from scratch, including the points phones earned on it. */
 function takeBackPoints() {
-  gameState.teams.forEach(t => { t.score -= gameState.guesses?.[t.id]?.points || 0; });
+  const key = getQuestions()[gameState.currentQuestionIndex]?.canadian;
+  const { [key]: points = {}, ...rest } = gameState.earned || {};
+  // The host may have lowered a score by hand since, so never go below zero.
+  gameState.teams.forEach(t => {
+    if (points[t.id]) t.score = Math.max(0, t.score - points[t.id]);
+  });
+  gameState.earned = rest;
   gameState.guesses = {};
 }
 
