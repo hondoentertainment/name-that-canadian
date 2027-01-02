@@ -144,6 +144,7 @@ const ROOM_KEY = 'name_that_canadian_room';
 let roomHost = null;
 /** Time for a player who refreshed to press Join again before the game stops waiting for them. */
 const RETURN_MS = 10000;
+const returnTimers = {};
 /** Private to this browser: which phone owns which team. Never sent to anyone. */
 let phoneTokens = {};
 
@@ -162,7 +163,9 @@ function openRoom(code = RoomLogic.makeCode()) {
     onMessage: handleRoomMessage,
     onLeave: (link, wasSilent) => {
       const host = roomHost;
-      setTimeout(() => {
+      // Each time a phone leaves, its wait starts again.
+      clearTimeout(returnTimers[link.teamId]);
+      returnTimers[link.teamId] = setTimeout(() => {
         if (roomHost !== host) return;
         const team = gameState.teams.find(t => t.id === link.teamId);
         const isBack = [...host.links].some(l => l.teamId === link.teamId);
