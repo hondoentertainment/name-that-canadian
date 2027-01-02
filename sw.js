@@ -1,4 +1,4 @@
-const CACHE_NAME = 'name-that-canadian-v5';
+const CACHE_NAME = 'name-that-canadian-v6';
 const ASSETS = [
   '/',
   '/index.html',
@@ -10,6 +10,12 @@ const ASSETS = [
   '/js/config.js',
   '/js/game-logic.js',
   '/js/solo.js',
+  '/js/room-logic.js',
+  '/js/room.js',
+  '/js/join.js',
+  '/join.html',
+  '/vendor/peerjs.min.js',
+  '/vendor/qrcode.js',
   '/audio.js',
   '/sync.js',
   '/data/categories.json',
