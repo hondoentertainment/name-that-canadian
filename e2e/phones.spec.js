@@ -159,3 +159,24 @@ test('replaying a question never pays twice, and a phone that leaves is not wait
   await live(ann, 'You got it for 10 points');
   await expect(ann.locator('#join-score')).toHaveText('Ann: 10');
 });
+
+test('a refresh does not end the question, and a new run keeps the old points', async ({ page, browser, baseURL }) => {
+  const code = await openRoom(page);
+  const ann = await phone(browser, baseURL, code, 'Ann');
+  const bo = await phone(browser, baseURL, code, 'Bo');
+  const start = page.locator('#solo-admin-play-btn');
+  await start.click();
+  await guess(ann, 'Ryan Reynolds');
+  await live(ann, 'Correct! +10');
+  await bo.reload();
+  await bo.waitForTimeout(1500);
+  await live(ann, 'Correct! +10');
+  await bo.getByRole('button', { name: 'Join' }).click();
+  await guess(bo, 'Ryan Reynolds');
+  await live(bo, 'You got it for 10 points');
+
+  await page.evaluate(() => playAgain());
+  await start.click();
+  await expect(ann.getByLabel('Your guess')).toBeVisible();
+  await expect(ann.locator('#join-score')).toHaveText('Ann: 10');
+});

@@ -142,6 +142,8 @@ function broadcastState() {
 
 const ROOM_KEY = 'name_that_canadian_room';
 let roomHost = null;
+/** Time for a player who refreshed to press Join again before the game stops waiting for them. */
+const RETURN_MS = 10000;
 /** Private to this browser: which phone owns which team. Never sent to anyone. */
 let phoneTokens = {};
 
@@ -158,11 +160,15 @@ function openRoom(code = RoomLogic.makeCode()) {
       commit();
     },
     onMessage: handleRoomMessage,
-    onLeave: link => {
-      const team = gameState.teams.find(t => t.id === link.teamId);
-      const stillHere = [...roomHost.links].some(l => l.teamId === link.teamId);
-      if (team && !stillHere) team.online = false;
-      commitOrReveal();
+    onLeave: (link, wasSilent) => {
+      const host = roomHost;
+      setTimeout(() => {
+        if (roomHost !== host) return;
+        const team = gameState.teams.find(t => t.id === link.teamId);
+        const isBack = [...host.links].some(l => l.teamId === link.teamId);
+        if (team && !isBack) team.online = false;
+        commitOrReveal();
+      }, link.teamId && !wasSilent ? RETURN_MS : 0);
     }
   });
   saveRoom();
@@ -558,6 +564,8 @@ function changeCategory(categoryKey) {
 }
 
 function toggleShuffle(enabled) {
+  // A new run adds to the scores that were kept, so there is nothing to take back.
+  gameState.earned = {};
   gameState.shuffleQuestions = enabled;
   if (enabled) {
     gameState.questionOrder = buildQuestionOrder(gameState.activeCategory);
@@ -635,6 +643,8 @@ function exportScores() {
 
 function playAgain() {
   stopTimerInterval();
+  // Scores are kept, so the last run's points must not be taken back in this one.
+  gameState.earned = {};
   gameState.currentQuestionIndex = 0;
   gameState.gameComplete = false;
   gameState.screenOverlay = null;

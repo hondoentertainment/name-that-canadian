@@ -48,7 +48,7 @@
 
   /**
    * Host side. `handlers.onMessage(link, message)` gets everything guests send;
-   * `handlers.onLeave(link)` runs once when a guest goes; `handlers.onStatus(text)` is one of
+   * `handlers.onLeave(link, wasSilent)` runs once when a guest goes; `handlers.onStatus(text)` is one of
    * 'opening', 'open', 'offline' or 'taken'.
    */
   class RoomHost {
@@ -108,16 +108,16 @@
       conn.on('error', () => this.drop(link));
     }
 
-    drop(link) {
+    drop(link, wasSilent = false) {
       if (this.closed || !this.links.delete(link)) return;
       link.conn.close();
-      this.handlers.onLeave(link);
+      this.handlers.onLeave(link, wasSilent);
     }
 
     /** Phones that lose signal never say goodbye; they just stop pinging. */
     sweep() {
       const cutoff = Date.now() - SILENT_MS;
-      [...this.links].filter(l => l.lastSeen < cutoff).forEach(l => this.drop(l));
+      [...this.links].filter(l => l.lastSeen < cutoff).forEach(l => this.drop(l, true));
     }
 
     /** Skips messages identical to the last one, so an idle phone is left alone. */
