@@ -596,6 +596,10 @@ function awardTeam(id, amount) {
 function clearScores() {
   if (!gameState.teams) return;
   gameState.teams.forEach(t => { t.score = 0; });
+  // Nothing is left to take back if this question is restarted.
+  gameState.guesses = Object.fromEntries(
+    Object.entries(gameState.guesses || {}).map(([id, g]) => [id, { ...g, points: 0 }])
+  );
   saveState();
   broadcastState();
   render();

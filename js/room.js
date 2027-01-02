@@ -175,6 +175,8 @@
         conn.on('error', () => this.again('lost'));
       });
       peer.on('error', err => {
+        // Losing the introduction server does not matter once the host is connected.
+        if (this.conn?.open) return;
         clearTimeout(attempt);
         this.again(err.type === 'peer-unavailable' && !this.everConnected ? 'missing' : 'lost');
       });

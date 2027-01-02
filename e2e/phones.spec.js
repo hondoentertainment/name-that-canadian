@@ -73,6 +73,38 @@ test('a phone keeps its score after a refresh, and so does the room', async ({ p
   await expect(ann.locator('#join-score')).toHaveText('Ann: 10');
 });
 
+test('a connected phone plays on when the introduction server goes away', async ({ page, browser, baseURL }) => {
+  const code = await openRoom(page);
+  const context = await browser.newContext({ ...devices['Pixel 7'], baseURL, serviceWorkers: 'block' });
+  await useLocal(context);
+  await context.addInitScript(() => {
+    const Native = window.WebSocket;
+    window.sockets = [];
+    window.WebSocket = class extends Native {
+      constructor(...args) { super(...args); window.sockets.push(this); }
+    };
+  });
+  const ann = await context.newPage();
+  await ann.goto(`/join.html?room=${code}`);
+  await ann.getByLabel('Your name or team').fill('Ann');
+  await ann.getByRole('button', { name: 'Join' }).click();
+  await live(ann, "You're in, Ann");
+  await ann.evaluate(() => window.sockets.forEach(s => s.close()));
+  await ann.waitForTimeout(1000);
+  await expect(ann.locator('#join-connection')).toHaveText('');
+  await page.locator('#solo-admin-play-btn').click();
+  await guess(ann, 'Ryan Reynolds');
+  await live(ann, 'You got it for 10 points');
+  expect(await ann.evaluate(() => window.sockets.length)).toBe(1);
+
+  // Cleared points must not be taken away a second time when the question restarts.
+  page.on('dialog', d => d.accept());
+  await page.getByRole('button', { name: /Clear Scores|Reset Scores/i }).first().click();
+  await expect(ann.locator('#join-score')).toHaveText('Ann: 0');
+  await page.locator('#solo-admin-reset-q-btn').click();
+  await expect(ann.locator('#join-score')).toHaveText('Ann: 0');
+});
+
 test('a display on another device shows the code, then the game', async ({ page, browser, baseURL }) => {
   const code = await openRoom(page);
   const context = await browser.newContext({ baseURL, serviceWorkers: 'block' });
