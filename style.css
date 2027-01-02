@@ -3020,3 +3020,142 @@ button.admin-q-item {
   width: 100%;
   margin-bottom: 1.5rem;
 }
+
+/* ===== Phone play ===== */
+.host-top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.room-panel:not(.hidden) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.room-panel > div:last-child {
+  flex: 1 1 220px;
+}
+
+.room-qr {
+  flex: none;
+  width: 140px;
+  height: 140px;
+  background: #fff;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.room-qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.room-code {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+.room-chip {
+  font-weight: 600;
+  color: var(--accent-gold);
+}
+
+.display-lobby:not(.hidden) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+  width: min(1100px, 100%);
+  margin: auto;
+  font-size: 1.35rem;
+}
+
+.display-lobby .room-qr {
+  width: min(320px, 70vw);
+  height: min(320px, 70vw);
+}
+
+.display-lobby .room-code {
+  font-size: clamp(3rem, 9vw, 6rem);
+}
+
+.display-lobby > div:last-child {
+  max-width: 560px;
+}
+
+.in-lobby .presenter-container {
+  display: none;
+}
+
+.lobby-players {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.lobby-players li {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--border-light);
+  border-radius: 999px;
+}
+
+.lobby-players .empty {
+  border-style: dashed;
+  color: var(--text-secondary);
+}
+
+.team-name small {
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.join-score {
+  font-weight: 700;
+  color: var(--accent-gold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.join-connection {
+  min-height: 1.4em;
+  color: var(--accent-gold);
+}
+
+.is-lost #join-root {
+  opacity: 0.5;
+}
+
+.join-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.join-form label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+.join-form .form-input {
+  font-size: 1.1rem;
+  padding: 0.75rem 1rem;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+}
+
+.join-form .join-code {
+  font-size: 1.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}

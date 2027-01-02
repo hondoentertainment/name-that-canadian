@@ -28,6 +28,7 @@
     <div id="view-show" class="show-layout">
       <div class="presenter-header">
         <div class="presenter-branding">NAME THAT <span>CANADIAN</span></div>
+        <div id="display-room-chip" class="room-chip"></div>
         <div class="presenter-round-info">
           <div id="solo-presenter-round-name" class="presenter-round-name">Round 1: Cultural Icons</div>
           <div id="solo-presenter-q-num" class="presenter-q-num">Question 1 of 5</div>
@@ -41,8 +42,19 @@
           <a class="btn btn-primary btn-glow" href="solo.html?daily">🍁 Today's Canadian</a>
           <a class="btn btn-outline" href="solo.html">Play on your own</a>
           <a class="btn btn-outline" href="host.html">Host a game night</a>
+          <a class="btn btn-outline" href="join.html">Join with a code</a>
         </div>
         <p class="start-note">Hosting? This page turns into the audience screen once host controls are open in another window.</p>
+        <p id="display-connection" class="start-note" role="status"></p>
+      </div>
+
+      <div id="display-lobby" class="display-lobby hidden">
+        <div id="display-lobby-qr" class="room-qr"></div>
+        <div>
+          <p>Scan to play, or go to <strong id="display-lobby-url"></strong> and enter</p>
+          <div id="display-lobby-code" class="room-code"></div>
+          <ul id="display-lobby-players" class="lobby-players"></ul>
+        </div>
       </div>
 
       <div class="presenter-container">
@@ -87,6 +99,8 @@
 
   <script src="js/config.js"></script>
   <script src="js/game-logic.js"></script>
+  <script src="js/room-logic.js"></script>
+  <script src="js/room.js"></script>
   <script src="audio.js"></script>
   <script src="sync.js"></script>
   <script src="app.js"></script>

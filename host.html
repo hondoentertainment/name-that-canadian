@@ -32,10 +32,26 @@
           <div>
             <h1 class="mobile-app-title">Host Controls</h1>
             <p class="mobile-app-desc">Open the display, then drag it to your TV or projector. <a href="solo.html">Play solo</a></p>
-            <button id="open-display-btn" type="button" class="btn btn-outline btn-sm">📺 Open display window</button>
+            <div class="host-top-actions">
+              <button id="open-display-btn" type="button" class="btn btn-outline btn-sm">📺 Open display window</button>
+              <button id="room-open-btn" type="button" class="btn btn-primary btn-sm">📱 Let phones join</button>
+            </div>
           </div>
           <div id="solo-admin-sync-status" class="sync-indicator disconnected">Display not open</div>
         </header>
+
+        <section id="room-panel" class="admin-panel-card room-panel hidden" aria-label="Phone play">
+          <div id="room-qr" class="room-qr"></div>
+          <div>
+            <div id="room-code" class="room-code"></div>
+            <p id="room-status" class="mobile-app-desc" role="status"></p>
+            <p class="mobile-app-desc">Players type one guess per hint. Right answers score 10, 7, 4 or 2, and double on the final.</p>
+            <div class="host-top-actions">
+              <button id="room-copy-btn" type="button" class="btn btn-outline btn-sm">Copy link for a display elsewhere</button>
+              <button id="room-close-btn" type="button" class="btn btn-outline btn-sm">Stop phone play</button>
+            </div>
+          </div>
+        </section>
 
         <section class="host-command-deck" aria-label="Live round controls">
           <div class="host-now-playing">
@@ -187,6 +203,8 @@
 
   <script src="js/config.js"></script>
   <script src="js/game-logic.js"></script>
+  <script src="js/room-logic.js"></script>
+  <script src="js/room.js"></script>
   <script src="audio.js"></script>
   <script src="sync.js"></script>
   <script src="app.js"></script>

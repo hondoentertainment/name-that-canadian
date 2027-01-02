@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Join a game — Name That Canadian</title>
+  <meta name="description" content="Join a Name That Canadian game from your phone.">
+  <meta name="theme-color" content="#060913">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="mobile-only-app solo-page join-page" data-page="join" data-theme="midnight">
+  <main>
+    <header class="solo-header">
+      <a class="presenter-branding" href="index.html">NAME THAT <span>CANADIAN</span></a>
+      <span id="join-score" class="join-score"></span>
+    </header>
+    <p id="join-connection" class="join-connection" role="status"></p>
+    <div id="join-root"></div>
+  </main>
+  <script src="js/game-logic.js"></script>
+  <script src="js/room-logic.js"></script>
+  <script src="js/room.js"></script>
+  <script src="js/join.js"></script>
+</body>
+</html>

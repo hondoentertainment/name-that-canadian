@@ -1,4 +1,4 @@
-/* global GameLogic, WIKI_IMAGE_OVERRIDES, ROUND_OVERLAY_COPY */
+/* global GameLogic, RoomLogic, Room, WIKI_IMAGE_OVERRIDES, ROUND_OVERLAY_COPY */
 
 const { escapeHtml, positionLabel } = GameLogic;
 
@@ -33,15 +33,23 @@ const DEFAULT_STATE = {
   bigText: false,
   screenOverlay: null,
   pendingQuestionIndex: null,
-  gameComplete: false
+  gameComplete: false,
+  room: null,
+  guesses: {},
+  earned: {}
 };
 
 function getWikiSearchTitle(name) {
   return WIKI_IMAGE_OVERRIDES[name] || name;
 }
 
-function shouldSyncToPresenter() {
-  return isHostPage;
+function sendSound(name) {
+  if (!isHostPage) return;
+  window.gameSync.triggerSound(name);
+  roomHost?.links.forEach(link => {
+    // Sounds repeat, so they skip the "same as last time" check in RoomHost.send.
+    if (link.isDisplay && link.conn.open) link.conn.send({ type: 'sound', name });
+  });
 }
 
 function buildQuestionOrder(categoryKey) {
@@ -125,9 +133,149 @@ function loadState() {
 }
 
 function broadcastState() {
-  if (window.gameSync && isHostPage) {
-    window.gameSync.broadcastState(gameState);
+  if (!isHostPage) return;
+  window.gameSync?.broadcastState(gameState);
+  publishRoom();
+}
+
+/* ----- Phones and displays on other devices (host page only) ----- */
+
+const ROOM_KEY = 'name_that_canadian_room';
+let roomHost = null;
+/** Time for a player who refreshed to press Join again before the game stops waiting for them. */
+const RETURN_MS = 10000;
+const returnTimers = {};
+/** Private to this browser: which phone owns which team. Never sent to anyone. */
+let phoneTokens = {};
+
+function saveRoom() {
+  localStorage.setItem(ROOM_KEY, JSON.stringify({ code: gameState.room?.code, tokens: phoneTokens }));
+}
+
+function openRoom(code = RoomLogic.makeCode()) {
+  gameState.room = { code, status: 'opening' };
+  gameState.showScoreboard = true;
+  roomHost = new Room.RoomHost(code, {
+    onStatus: status => {
+      gameState.room = { code, status };
+      commit();
+    },
+    onMessage: handleRoomMessage,
+    onLeave: (link, wasSilent) => {
+      const host = roomHost;
+      // Each time a phone leaves, its wait starts again.
+      clearTimeout(returnTimers[link.teamId]);
+      returnTimers[link.teamId] = setTimeout(() => {
+        if (roomHost !== host) return;
+        const team = gameState.teams.find(t => t.id === link.teamId);
+        const isBack = [...host.links].some(l => l.teamId === link.teamId);
+        if (team && !isBack) team.online = false;
+        commitOrReveal();
+      }, link.teamId && !wasSilent ? RETURN_MS : 0);
+    }
+  });
+  saveRoom();
+  commit();
+}
+
+function closeRoom() {
+  roomHost?.close();
+  roomHost = null;
+  phoneTokens = {};
+  localStorage.removeItem(ROOM_KEY);
+  gameState.room = null;
+  gameState.teams.forEach(t => { delete t.phone; delete t.online; });
+  commit();
+}
+
+/** After a refresh, open the same room so phones find their way back. */
+function resumeRoom() {
+  gameState.teams.forEach(t => { if (t.phone) t.online = false; });
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(ROOM_KEY)); } catch { /* start without a room */ }
+  if (!gameState.room || !RoomLogic.cleanCode(saved?.code)) {
+    gameState.room = null;
+    return;
   }
+  phoneTokens = saved.tokens || {};
+  openRoom(saved.code);
+}
+
+function commit() {
+  saveState();
+  broadcastState();
+  render();
+}
+
+/** Once every connected phone has the answer there is nothing left to wait for. */
+function commitOrReveal() {
+  if (RoomLogic.isOpen(gameState) && RoomLogic.everyoneHasIt(gameState)) revealAnswer({ quiet: true });
+  else commit();
+}
+
+function handleRoomMessage(link, message) {
+  if (message.type === 'display') {
+    link.isDisplay = true;
+    commit();
+    return;
+  }
+  if (message.type === 'join') {
+    const token = String(message.token || '').slice(0, 64);
+    const name = RoomLogic.cleanName(message.name);
+    if (!token || !name) return;
+    // A removed phone must be asked to join again by its player, not slip back in on a reconnect.
+    if (phoneTokens[token] === null && !message.fresh) {
+      roomHost.send(link, { type: 'view', view: { phase: 'removed' } });
+      return;
+    }
+    let team = gameState.teams.find(t => t.id === phoneTokens[token]);
+    if (!team) {
+      if (gameState.teams.filter(t => t.phone).length >= RoomLogic.MAX_PLAYERS) {
+        roomHost.send(link, { type: 'full' });
+        return;
+      }
+      team = { id: newTeamId(), name: RoomLogic.uniqueName(name, gameState.teams), score: 0, phone: true };
+      gameState.teams.push(team);
+      phoneTokens[token] = team.id;
+      saveRoom();
+    }
+    team.online = true;
+    link.teamId = team.id;
+    commit();
+    return;
+  }
+  if (message.type === 'guess' && link.teamId) {
+    const team = gameState.teams.find(t => t.id === link.teamId);
+    const question = getQuestions()[gameState.currentQuestionIndex];
+    const record = team && RoomLogic.judgeGuess(gameState, question, team.id, message.text);
+    if (!record) return;
+    gameState.guesses = { ...gameState.guesses, [team.id]: record };
+    team.score += record.points;
+    if (record.points) {
+      const key = question.canadian;
+      gameState.earned = { ...gameState.earned, [key]: { ...gameState.earned?.[key], [team.id]: record.points } };
+    }
+    if (record.correct) triggerLocalAndRemoteSound('correct');
+    commitOrReveal();
+  }
+}
+
+function publishRoom() {
+  if (!roomHost) return;
+  const question = getQuestions()[gameState.currentQuestionIndex];
+  if (!question) return;
+  const label = `${question.roundName}, ${positionLabel(gameState.currentQuestionIndex).toLowerCase()}`;
+  roomHost.links.forEach(link => {
+    if (link.isDisplay) {
+      roomHost.send(link, { type: 'state', state: gameState });
+    } else if (link.teamId) {
+      roomHost.send(link, { type: 'view', view: RoomLogic.playerView(gameState, question, link.teamId, label) });
+    }
+  });
+}
+
+function newTeamId() {
+  return Date.now().toString(36) + Math.random().toString(36).substring(2, 7);
 }
 
 function applyTheme(theme) {
@@ -150,6 +298,7 @@ function setQuestionIdle() {
   gameState.roundStarted = false;
   gameState.timerRunning = false;
   gameState.answerRevealed = false;
+  gameState.guesses = {};
 }
 
 function startTimer() {
@@ -174,7 +323,7 @@ function startTimer() {
       gameState.revealedFacts = 4;
       gameState.answerRevealed = true;
       if (window.gameAudio) window.gameAudio.playIncorrect();
-      if (shouldSyncToPresenter()) window.gameSync.triggerSound('incorrect');
+      sendSound('incorrect');
       saveState();
       broadcastState();
       render();
@@ -183,10 +332,10 @@ function startTimer() {
 
     if (nextTime <= 5 && nextTime > 0) {
       if (window.gameAudio) window.gameAudio.playWarning();
-      if (shouldSyncToPresenter()) window.gameSync.triggerSound('warning');
+      sendSound('warning');
     } else if (nextTime > 0) {
       if (window.gameAudio) window.gameAudio.playTick();
-      if (shouldSyncToPresenter()) window.gameSync.triggerSound('tick');
+      sendSound('tick');
     }
 
     if (gameState.autoReveal) {
@@ -222,6 +371,7 @@ function isRoundPausedMidGame() {
 
 function startRound() {
   if (gameState.screenOverlay || gameState.timerRunning) return;
+  takeBackPoints();
   stopTimerInterval();
   applyTimerDuration();
   gameState.answerRevealed = false;
@@ -253,7 +403,7 @@ function triggerLocalAndRemoteSound(soundName) {
     if (soundName === 'incorrect') window.gameAudio.playIncorrect();
     if (soundName === 'fanfare') window.gameAudio.playFanfare();
   }
-  if (shouldSyncToPresenter()) window.gameSync.triggerSound(soundName);
+  sendSound(soundName);
 }
 
 function namedOverlay(type) {
@@ -362,12 +512,12 @@ function revealNextFact() {
   render();
 }
 
-function revealAnswer() {
+function revealAnswer({ quiet = false } = {}) {
   if (!gameState.roundStarted || gameState.screenOverlay) return;
   stopTimerInterval();
   gameState.timerRunning = false;
   gameState.answerRevealed = true;
-  triggerLocalAndRemoteSound('correct');
+  if (!quiet) triggerLocalAndRemoteSound('correct');
   saveState();
   broadcastState();
   render();
@@ -417,6 +567,8 @@ function changeCategory(categoryKey) {
 }
 
 function toggleShuffle(enabled) {
+  // A new run adds to the scores that were kept, so there is nothing to take back.
+  gameState.earned = {};
   gameState.shuffleQuestions = enabled;
   if (enabled) {
     gameState.questionOrder = buildQuestionOrder(gameState.activeCategory);
@@ -435,7 +587,7 @@ function toggleShuffle(enabled) {
 
 function addTeam(name) {
   if (!name || name.trim() === '') return;
-  const id = Date.now().toString(36) + Math.random().toString(36).substring(2, 7);
+  const id = newTeamId();
   if (!gameState.teams) gameState.teams = [];
   gameState.teams.push({ id, name: name.trim(), score: 0 });
   saveState();
@@ -446,9 +598,12 @@ function addTeam(name) {
 function removeTeam(id) {
   if (!gameState.teams) return;
   gameState.teams = gameState.teams.filter(t => t.id !== id);
-  saveState();
-  broadcastState();
-  render();
+  const token = Object.keys(phoneTokens).find(k => phoneTokens[k] === id);
+  if (token) {
+    phoneTokens[token] = null;
+    saveRoom();
+  }
+  commitOrReveal();
 }
 
 function adjustScore(id, amount) {
@@ -470,6 +625,8 @@ function awardTeam(id, amount) {
 function clearScores() {
   if (!gameState.teams) return;
   gameState.teams.forEach(t => { t.score = 0; });
+  // Nothing is left to take back if a question is replayed.
+  gameState.earned = {};
   saveState();
   broadcastState();
   render();
@@ -489,6 +646,8 @@ function exportScores() {
 
 function playAgain() {
   stopTimerInterval();
+  // Scores are kept, so the last run's points must not be taken back in this one.
+  gameState.earned = {};
   gameState.currentQuestionIndex = 0;
   gameState.gameComplete = false;
   gameState.screenOverlay = null;
@@ -504,7 +663,15 @@ function playAgain() {
 
 function resetGame() {
   stopTimerInterval();
-  gameState = { ...DEFAULT_STATE, view: isHostPage ? 'host' : 'show' };
+  // Phones stay in the room and start again from zero.
+  const teams = gameState.teams.filter(t => t.phone).map(t => ({ ...t, score: 0 }));
+  gameState = {
+    ...DEFAULT_STATE,
+    view: isHostPage ? 'host' : 'show',
+    teams,
+    room: gameState.room,
+    showScoreboard: !!gameState.room
+  };
   applyTimerDuration();
   saveState();
   broadcastState();
@@ -512,7 +679,20 @@ function resetGame() {
   render();
 }
 
+/** Replaying a question starts it from scratch, including the points phones earned on it. */
+function takeBackPoints() {
+  const key = getQuestions()[gameState.currentQuestionIndex]?.canadian;
+  const { [key]: points = {}, ...rest } = gameState.earned || {};
+  // The host may have lowered a score by hand since, so never go below zero.
+  gameState.teams.forEach(t => {
+    if (points[t.id]) t.score = Math.max(0, t.score - points[t.id]);
+  });
+  gameState.earned = rest;
+  gameState.guesses = {};
+}
+
 function resetQuestion() {
+  takeBackPoints();
   setQuestionIdle();
   saveState();
   broadcastState();
@@ -697,6 +877,7 @@ function renderPresenterScreen(targetPrefix) {
           <div class="leaderboard-rank-info">
             <span class="leaderboard-rank">${index === 0 ? '👑' : `#${index + 1}`}</span>
             <span class="leaderboard-team-name">${escapeHtml(team.name)}</span>
+            ${gameState.guesses?.[team.id]?.correct ? '<span role="img" aria-label="has the answer">✅</span>' : ''}
           </div>
           <span class="leaderboard-score">${team.score} pts</span>`;
         entriesContainer.appendChild(entry);
@@ -707,6 +888,13 @@ function renderPresenterScreen(targetPrefix) {
   }
 
   renderScreenOverlay(targetPrefix);
+}
+
+function phoneNote(team) {
+  const guess = gameState.guesses?.[team.id];
+  if (guess?.correct) return `✅ +${guess.points}`;
+  if (guess) return `❌ ${escapeHtml(guess.last)}`;
+  return team.online ? '📱' : '📱 away';
 }
 
 function renderAdminScreen(targetPrefix) {
@@ -826,7 +1014,8 @@ function renderAdminScreen(targetPrefix) {
 
   const syncStatus = document.getElementById(`${targetPrefix}-sync-status`);
   if (syncStatus && window.gameSync) {
-    if (window.gameSync.isPresenterConnected) {
+    const remoteDisplay = !!roomHost && [...roomHost.links].some(l => l.isDisplay);
+    if (window.gameSync.isPresenterConnected || remoteDisplay) {
       syncStatus.className = 'sync-indicator connected';
       syncStatus.innerHTML = "<span class='pulse-dot'></span> Display connected";
     } else {
@@ -856,11 +1045,11 @@ function renderAdminScreen(targetPrefix) {
 
   const awardPanel = document.getElementById(`${targetPrefix}-award-panel`);
   if (awardPanel) {
-    awardPanel.classList.toggle('hidden', !gameState.answerRevealed || !!gameState.screenOverlay || !gameState.teams?.length);
+    awardPanel.classList.toggle('hidden', !gameState.answerRevealed || !!gameState.screenOverlay || !gameState.teams?.some(t => !t.phone));
     if (gameState.answerRevealed && gameState.teams?.length) {
       const [half, full] = GameLogic.awardOptions(gameState.currentQuestionIndex);
       awardPanel.innerHTML = `<div class="award-panel-title">⭐ Award Points</div>
-        <div class="award-buttons">${gameState.teams.map(t => `
+        <div class="award-buttons">${gameState.teams.filter(t => !t.phone).map(t => `
           <div class="award-team-row">
             <span>${escapeHtml(t.name)}</span>
             <div>
@@ -879,7 +1068,7 @@ function renderAdminScreen(targetPrefix) {
         const row = document.createElement('div');
         row.className = 'team-manager-row';
         row.innerHTML = `
-          <span class="team-name">${escapeHtml(team.name)}</span>
+          <span class="team-name">${escapeHtml(team.name)}${team.phone ? ` <small>${phoneNote(team)}</small>` : ''}</span>
           <div class="team-score-controls">
             <button class="btn btn-outline btn-sm" onclick="adjustScore('${team.id}', -10)">-10</button>
             <span class="team-score">${team.score}</span>
@@ -913,12 +1102,14 @@ function render() {
     container.dataset.currentView = 'show';
     document.getElementById('view-show')?.classList.remove('hidden');
     renderPresenterScreen('solo-presenter');
+    renderDisplayRoom();
   }
 
   if (isHostPage) {
     container.dataset.currentView = 'host';
     document.getElementById('view-host')?.classList.remove('hidden');
     renderAdminScreen('solo-admin');
+    renderHostRoom();
   }
 }
 
@@ -930,7 +1121,7 @@ function setupAdminActionListeners(prefix) {
   document.getElementById(`${prefix}-time-plus`)?.addEventListener('click', () => adjustTime(5));
   document.getElementById(`${prefix}-time-minus`)?.addEventListener('click', () => adjustTime(-5));
   document.getElementById(`${prefix}-next-fact-btn`)?.addEventListener('click', revealNextFact);
-  document.getElementById(`${prefix}-reveal-answer-btn`)?.addEventListener('click', revealAnswer);
+  document.getElementById(`${prefix}-reveal-answer-btn`)?.addEventListener('click', () => revealAnswer());
   document.getElementById(`${prefix}-prev-q-btn`)?.addEventListener('click', goToPrevQuestion);
   document.getElementById(`${prefix}-next-q-btn`)?.addEventListener('click', goToNextQuestion);
 
@@ -1128,6 +1319,82 @@ function setupFullscreenHide() {
   });
 }
 
+function showRemoteState(remoteState) {
+  gameState = { ...DEFAULT_STATE, ...remoteState, view: 'show' };
+  applyTheme(gameState.theme);
+  document.body.classList.add('has-host');
+  render();
+}
+
+function playRemoteSound(soundName) {
+  const play = {
+    tick: 'playTick',
+    warning: 'playWarning',
+    reveal: 'playReveal',
+    correct: 'playCorrect',
+    incorrect: 'playIncorrect',
+    fanfare: 'playFanfare'
+  }[soundName];
+  if (play) window.gameAudio?.[play]();
+}
+
+/** index.html?room=CODE shows a game hosted on another device. */
+function connectRemoteDisplay() {
+  const code = RoomLogic.cleanCode(new URLSearchParams(location.search).get('room'));
+  if (!code) return;
+  const note = document.getElementById('display-connection');
+  const text = {
+    connecting: `Connecting to game ${code}…`,
+    missing: `No game found with the code ${code}. Still looking…`,
+    lost: 'Connection lost. Reconnecting…',
+    connected: ''
+  };
+  new Room.RoomGuest(code, {
+    hello: () => ({ type: 'display' }),
+    onMessage: message => {
+      if (message?.type === 'state') showRemoteState(message.state);
+      if (message?.type === 'sound') playRemoteSound(message.name);
+    },
+    onStatus: status => { note.textContent = text[status] || ''; }
+  });
+}
+
+/** The join code on the display: large before the first question, small afterwards. */
+function renderDisplayRoom() {
+  const code = gameState.room?.status === 'open' || gameState.room?.status === 'offline' ? gameState.room.code : '';
+  const lobby = document.getElementById('display-lobby');
+  const chip = document.getElementById('display-room-chip');
+  const inLobby = !!code && !gameState.roundStarted && !gameState.screenOverlay && gameState.currentQuestionIndex === 0;
+  lobby.classList.toggle('hidden', !inLobby);
+  document.body.classList.toggle('in-lobby', inLobby);
+  chip.textContent = code && !inLobby ? `Join with code ${code}` : '';
+  if (!inLobby) return;
+  document.getElementById('display-lobby-code').textContent = code;
+  document.getElementById('display-lobby-url').textContent = Room.joinUrl(code).replace(/^https?:\/\//, '').replace(/\?.*/, '');
+  Room.drawQr(document.getElementById('display-lobby-qr'), code);
+  document.getElementById('display-lobby-players').innerHTML = gameState.teams.length
+    ? gameState.teams.map(t => `<li>${escapeHtml(t.name)}</li>`).join('')
+    : '<li class="empty">Waiting for the first player</li>';
+}
+
+function renderHostRoom() {
+  const { room } = gameState;
+  const phones = gameState.teams.filter(t => t.phone);
+  document.getElementById('room-open-btn').classList.toggle('hidden', !!room);
+  document.getElementById('room-panel').classList.toggle('hidden', !room);
+  if (!room) return;
+  const online = phones.filter(t => t.online).length;
+  const status = {
+    opening: 'Opening the room…',
+    taken: 'Reopening the room…',
+    offline: 'New phones cannot join right now. Players already in are fine.',
+    open: `${online} phone${online === 1 ? '' : 's'} connected`
+  }[room.status];
+  document.getElementById('room-code').textContent = room.code;
+  document.getElementById('room-status').textContent = status;
+  Room.drawQr(document.getElementById('room-qr'), room.code);
+}
+
 async function initApp() {
   await loadCategories();
   loadState();
@@ -1152,6 +1419,15 @@ async function initApp() {
     }
 
     setupAdminActionListeners('solo-admin');
+    document.getElementById('room-open-btn').addEventListener('click', () => openRoom());
+    document.getElementById('room-close-btn').addEventListener('click', () => {
+      if (confirm('Stop phone play? Scores stay, but phones are disconnected.')) closeRoom();
+    });
+    document.getElementById('room-copy-btn').addEventListener('click', () => {
+      const url = new URL(`index.html?room=${gameState.room.code}`, location.href).href;
+      navigator.clipboard.writeText(url).then(() => showToast('Display link copied'), () => prompt('Display link:', url));
+    });
+    resumeRoom();
     setupThemePicker();
     setupMobileHostDock('solo-admin');
     setupKeyboardShortcuts();
@@ -1169,26 +1445,11 @@ async function initApp() {
   if (isShowPage) {
     if (window.gameSync) {
       window.gameSync.setPresenterMode(true);
-      window.gameSync.onStateReceived(remoteState => {
-        gameState = { ...remoteState, view: 'show' };
-        applyTheme(gameState.theme);
-        document.body.classList.add('has-host');
-        render();
-      });
-      window.gameSync.onSoundReceived(soundName => {
-        if (!window.gameAudio) return;
-        const map = {
-          tick: 'playTick',
-          warning: 'playWarning',
-          reveal: 'playReveal',
-          correct: 'playCorrect',
-          incorrect: 'playIncorrect',
-          fanfare: 'playFanfare'
-        };
-        window.gameAudio[map[soundName]]?.();
-      });
+      window.gameSync.onStateReceived(showRemoteState);
+      window.gameSync.onSoundReceived(playRemoteSound);
       window.gameSync.requestState();
     }
+    connectRemoteDisplay();
 
     getQuestions().forEach(q => prefetchWikipediaImage(q.canadian, q.imageUrl));
   }
